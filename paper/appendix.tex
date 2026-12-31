@@ -1,0 +1,78 @@
+% !TEX program = pdflatex
+\ifdefined\PaperIdentified
+  \documentclass[acmsmall,nonacm]{acmart}
+\else
+  \documentclass[acmsmall,anonymous,review,nonacm]{acmart}
+\fi
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\input{preamble}
+
+\title{Online Appendix: LLM Agents as Portfolio Risk Managers}
+\ifdefined\PaperIdentified
+  \input{authors}
+\else
+  \author{Anonymous Author(s)}
+\fi
+
+% The online appendix is a single-column document; keep exhibits in reading order.
+\usepackage{capt-of}
+\makeatletter
+\newcommand{\PaperInlineStart}[1]{%
+  \par\addvspace{1em}%
+  \noindent\begin{minipage}{\linewidth}%
+  \def\@captype{#1}\centering}
+\newcommand{\PaperInlineEnd}{\end{minipage}\par\addvspace{1em}}
+\RenewDocumentEnvironment{table}{o}{\PaperInlineStart{table}}{\PaperInlineEnd}
+\RenewDocumentEnvironment{table*}{o}{\PaperInlineStart{table}}{\PaperInlineEnd}
+\RenewDocumentEnvironment{figure}{o}{\PaperInlineStart{figure}}{\PaperInlineEnd}
+\RenewDocumentEnvironment{figure*}{o}{\PaperInlineStart{figure}}{\PaperInlineEnd}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Study Design, Architecture, and Pinned Models}
+\label{app:design}
+\input{paper-generated/t1}
+\input{sections/models_table}
+\PaperFig{F1_architecture}{figure*}{Weekly evaluation pipeline. The point-in-time briefing is given to the M1 proposer and the M2 critic; the resulting weights combine daily forecasts until the next decision.}{fig:architecture}{\textwidth}
+
+\section{Additional Forecasting Accuracy, Ensemble, and Per-Portfolio Breakdown (Table A1)}
+\label{app:accuracy}
+\input{paper-generated/a1}
+
+\section{Temporal and Entity Leakage Controls (E2)}
+\label{app:leakage}
+\input{paper-generated/t4}
+\PaperFig{F3_leakage_bars}{figure*}{Pre- versus post-cutoff and named versus anonymized advantage over B6 in E2.}{fig:leakage}{\textwidth}
+
+\section{Calibration, Weight Dynamics, and Rationale Audit (E3)}
+\label{app:calibration}
+\input{paper-generated/t5}
+\input{sections/rationale_audit_table}
+\PaperFig{F4_weight_evolution_and_reliability}{figure*}{Weight evolution and ten-day drawdown reliability diagrams in E3.}{fig:weights}{\textwidth}
+
+\section{Stability and Stress Tests (E4)}
+\label{app:stability}
+\input{paper-generated/a2}
+\PaperFig{F5_stress_responses}{figure}{Weight shifts under the E4 stress perturbations.}{fig:stress}{\linewidth}
+
+\section{Economic Overlays and Volatility Regimes (E5)}
+\label{app:overlays}
+\input{paper-generated/a3}
+\PaperFig{F6_regimes_and_overlays}{figure*}{Cumulative economic-overlay equity curves and volatility regimes.}{fig:equity}{\textwidth}
+
+\section{Robustness Checks (T9)}
+\label{app:robustness}
+\input{paper-generated/a4}
+
+\section{Exploratory FOMC Variant and Temperature-0 Noise Floor}
+\label{app:fomc}
+\input{paper-generated/a5}
+\input{paper-generated/a6}
+
+\end{document}

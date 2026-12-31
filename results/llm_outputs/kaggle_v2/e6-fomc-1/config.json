@@ -1,0 +1,29 @@
+{
+  "run_id": "e6-fomc-1",
+  "experiments": [
+    "e6"
+  ],
+  "models": [
+    "qwen3-8b",
+    "granite-3.3-8b",
+    "phi-4-mini"
+  ],
+  "shards": 1,
+  "select_shards": null,
+  "settings": {
+    "batch_size": 16,
+    "max_tokens": 512,
+    "min_raw_sum": 0.25,
+    "max_raw_sum": 4.0,
+    "conditions": "",
+    "disable_prefix_caching": false
+  },
+  "backend": "vllm",
+  "platform": "kaggle_t4x2",
+  "bundle_id": "4052327ffac53ec1f87bbeed3db2f819314eb6608d680a8908ea8367e9a98a1b",
+  "dataset": "agentic-risk-v2-e6-fomc-1",
+  "max_hours": 7.5,
+  "grace_seconds": 900,
+  "mock_stop_after_batches": null,
+  "fingerprint": "19eb0251d3011f7e66996602eaf427fbf8e8d8f1b3a63680a2e0d6f8ba1682f7"
+}

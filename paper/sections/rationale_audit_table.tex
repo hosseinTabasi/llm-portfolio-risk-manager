@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Blinded non-independent rationale grounding audit (60 E1 items, 10 per model--system) by two AI raters on a three-level ordinal rubric: \texttt{fully\_grounded} (F) / \texttt{partially\_grounded} (P) / \texttt{unsupported} (U). Round 1 omitted candidate weights from rater contexts and was redone as Round 2 with complete contexts.}
+\label{tab:rationale-audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Round} & \textbf{Rater A (F/P/U)} & \textbf{Rater B (F/P/U)} & \textbf{Exact agree.} & \textbf{Cohen's $\kappa$} & \textbf{QWK} \\
+\midrule
+Round 1 (pilot, no weights) & 22 / 31 / 7 & 3 / 29 / 28 & 29/60 (48.3\%) & 0.237 & -- \\
+Round 2 (primary, full) & 9 / 41 / 10 & 2 / 46 / 12 & 51/60 (85.0\% [75.0, 93.3]) & 0.657 [0.437, 0.843] & 0.724 [0.541, 0.869] \\
+\bottomrule
+\end{tabular*}
+\end{table}

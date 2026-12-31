@@ -1,0 +1,29 @@
+{
+  "kind": "agentic-risk-bundle",
+  "format": 1,
+  "files": {
+    "data/processed/briefings_e1.jsonl": "bbc50cc19a6fe407141acfd0e142ccfcbffff5fea65e11a6a1660ec12713388b",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm/briefings_v2.py": "849324d8d2dc7905d56f184f20846090d5e0192f4d9f88aea0c618ac1e15133d",
+    "src/llm/prompts_v2.py": "57eb4dedc9687bb6b2d38aa639d56b776548b0fe5d1b3aa4dfe75ff739ad518d",
+    "src/llm/runner_v2.py": "ceb6370a860915c9a0b943ed275cf053659ab8d792d3a7f4b8861d74abc1343b",
+    "src/llm/schemas.py": "63323b2cb551dae1093ec5f45dc691e02b90d7423c03ec1eda22c5003ff4f5fd",
+    "src/llm/validator.py": "4a63c2a05d80034b7563799e3bd2d2df376b139c8a4d07ae20b6179cef4beb67",
+    "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/models/baselines.py": "b33d6c07a49f94f0ea13b4a582aaa9ec3298eb843b37070caa727974117d20e8",
+    "src/models/combiners_b8_b9.py": "9c30ec5fb7462940e04c21fdaae917e791088e5451104dff4bed273ce8a3b7b5",
+    "src/scoring/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/scoring/metrics.py": "505c5b2a8c06077b1cbde451cc7692c1b3a206ddf68c7ff3fafd3a92c4263e61"
+  },
+  "briefings": {
+    "e1": "data/processed/briefings_e1.jsonl"
+  },
+  "counts": {
+    "e1": {
+      "briefings": 36,
+      "calls_per_unfiltered_model": 72
+    }
+  },
+  "bundle_id": "338921d771f765f361e75934a0d354654764edc3f1864758fbc56efee3c2d1c8"
+}

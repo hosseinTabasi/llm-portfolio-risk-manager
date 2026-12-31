@@ -1,0 +1,79 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Primary and valid-only normalized differences from B6 (\%). Leave-one-portfolio-out results appear in Table~\ref{tab:robustness}.}
+\label{tab:validonly}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{Primary} & \textbf{Valid-only} & \textbf{Imputed \%} \\
+\midrule
+Pooled M1 & \Res{T3|Pooled_M1|diff_vs_b6_pct} & \Res{T3|Pooled_M1|valid_only_diff_vs_b6_pct} & \Res{T3|Pooled_M1|imputed_pct} \\
+Pooled M2 & \Res{T3|Pooled_M2|diff_vs_b6_pct} & \Res{T3|Pooled_M2|valid_only_diff_vs_b6_pct} & \Res{T3|Pooled_M2|imputed_pct} \\
+Qwen3-8B M1 & \Res{T3|qwen3-8b_M1|diff_vs_b6_pct} & \Res{T3|qwen3-8b_M1|valid_only_diff_vs_b6_pct} & \Res{T3|qwen3-8b_M1|imputed_pct} \\
+Qwen3-8B M2 & \Res{T3|qwen3-8b_M2|diff_vs_b6_pct} & \Res{T3|qwen3-8b_M2|valid_only_diff_vs_b6_pct} & \Res{T3|qwen3-8b_M2|imputed_pct} \\
+Granite-8B M1 & \Res{T3|granite-3.3-8b_M1|diff_vs_b6_pct} & \Res{T3|granite-3.3-8b_M1|valid_only_diff_vs_b6_pct} & \Res{T3|granite-3.3-8b_M1|imputed_pct} \\
+Granite-8B M2 & \Res{T3|granite-3.3-8b_M2|diff_vs_b6_pct} & \Res{T3|granite-3.3-8b_M2|valid_only_diff_vs_b6_pct} & \Res{T3|granite-3.3-8b_M2|imputed_pct} \\
+Phi-4-mini M1 & \Res{T3|phi-4-mini_M1|diff_vs_b6_pct} & \Res{T3|phi-4-mini_M1|valid_only_diff_vs_b6_pct} & \Res{T3|phi-4-mini_M1|imputed_pct} \\
+Phi-4-mini M2 & \Res{T3|phi-4-mini_M2|diff_vs_b6_pct} & \Res{T3|phi-4-mini_M2|valid_only_diff_vs_b6_pct} & \Res{T3|phi-4-mini_M2|imputed_pct} \\
+B6 & \Res{T3|B6|diff_vs_b6_pct} & \Res{T3|B6|valid_only_diff_vs_b6_pct} & \Res{T3|B6|imputed_pct} \\
+B8 & \Res{T3|B8|diff_vs_b6_pct} & \Res{T3|B8|valid_only_diff_vs_b6_pct} & \Res{T3|B8|imputed_pct} \\
+B9 & \Res{T3|B9|diff_vs_b6_pct} & \Res{T3|B9|valid_only_diff_vs_b6_pct} & \Res{T3|B9|imputed_pct} \\
+B9\_\allowbreak{}smooth & \Res{T3|B9_smooth|diff_vs_b6_pct} & \Res{T3|B9_smooth|valid_only_diff_vs_b6_pct} & \Res{T3|B9_smooth|imputed_pct} \\
+P\_\allowbreak{}SHUF (single draw) & \Res{T3|P_SHUF_single_draw_rep0|diff_vs_b6_pct} & \Res{T3|P_SHUF_single_draw_rep0|valid_only_diff_vs_b6_pct} & \Res{T3|P_SHUF_single_draw_rep0|imputed_pct} \\
+P\_\allowbreak{}DIR (single draw) & \Res{T3|P_DIR_single_draw_rep0|diff_vs_b6_pct} & \Res{T3|P_DIR_single_draw_rep0|valid_only_diff_vs_b6_pct} & \Res{T3|P_DIR_single_draw_rep0|imputed_pct} \\
+ORACLE\_\allowbreak{}WK & \Res{T3|ORACLE_WK|diff_vs_b6_pct} & \Res{T3|ORACLE_WK|valid_only_diff_vs_b6_pct} & \Res{T3|ORACLE_WK|imputed_pct} \\
+ORACLE\_\allowbreak{}STATIC & \Res{T3|ORACLE_STATIC|diff_vs_b6_pct} & \Res{T3|ORACLE_STATIC|valid_only_diff_vs_b6_pct} & \Res{T3|ORACLE_STATIC|imputed_pct} \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Candidate and non-LLM comparator forecasts.}
+\label{tab:baselines}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Model} & \begin{tabular}[b]{@{}c@{}}\textbf{1d}\\\textbf{QL95}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{1d}\\\textbf{FZ0}\end{tabular} & \textbf{Exc. \%} & \textbf{Kupiec $p$} & \textbf{BSS} \\
+\midrule
+B1 & \Res{T2|B1|ql_1d_95_bps} & \Res{T2|B1|fz0_1d_975} & \Res{T2|B1|exc_1d_95_pct} & \Res{T2|B1|kupiec_p} & \Res{T2|B1|bss_dd10d} \\
+B2a & \Res{T2|B2a|ql_1d_95_bps} & \Res{T2|B2a|fz0_1d_975} & \Res{T2|B2a|exc_1d_95_pct} & \Res{T2|B2a|kupiec_p} & \Res{T2|B2a|bss_dd10d} \\
+B2b & \Res{T2|B2b|ql_1d_95_bps} & \Res{T2|B2b|fz0_1d_975} & \Res{T2|B2b|exc_1d_95_pct} & \Res{T2|B2b|kupiec_p} & \Res{T2|B2b|bss_dd10d} \\
+B3 & \Res{T2|B3|ql_1d_95_bps} & \Res{T2|B3|fz0_1d_975} & \Res{T2|B3|exc_1d_95_pct} & \Res{T2|B3|kupiec_p} & \Res{T2|B3|bss_dd10d} \\
+B4a & \Res{T2|B4a|ql_1d_95_bps} & \Res{T2|B4a|fz0_1d_975} & \Res{T2|B4a|exc_1d_95_pct} & \Res{T2|B4a|kupiec_p} & \Res{T2|B4a|bss_dd10d} \\
+B4b & \Res{T2|B4b|ql_1d_95_bps} & \Res{T2|B4b|fz0_1d_975} & \Res{T2|B4b|exc_1d_95_pct} & \Res{T2|B4b|kupiec_p} & \Res{T2|B4b|bss_dd10d} \\
+B5 & \Res{T2|B5|ql_1d_95_bps} & \Res{T2|B5|fz0_1d_975} & \Res{T2|B5|exc_1d_95_pct} & \Res{T2|B5|kupiec_p} & \Res{T2|B5|bss_dd10d} \\
+B\_\allowbreak{}HAR & \Res{T2|B_HAR|ql_1d_95_bps} & \Res{T2|B_HAR|fz0_1d_975} & \Res{T2|B_HAR|exc_1d_95_pct} & \Res{T2|B_HAR|kupiec_p} & \Res{T2|B_HAR|bss_dd10d} \\
+B7\_\allowbreak{}QR & \Res{T2|B7_QR|ql_1d_95_bps} & \Res{T2|B7_QR|fz0_1d_975} & \Res{T2|B7_QR|exc_1d_95_pct} & \Res{T2|B7_QR|kupiec_p} & \Res{T2|B7_QR|bss_dd10d} \\
+B6 & \Res{T2|B6|ql_1d_95_bps} & \Res{T2|B6|fz0_1d_975} & \Res{T2|B6|exc_1d_95_pct} & \Res{T2|B6|kupiec_p} & \Res{T2|B6|bss_dd10d} \\
+B6\_\allowbreak{}7 & \Res{T2|B6_7|ql_1d_95_bps} & \Res{T2|B6_7|fz0_1d_975} & \Res{T2|B6_7|exc_1d_95_pct} & \Res{T2|B6_7|kupiec_p} & \Res{T2|B6_7|bss_dd10d} \\
+B8 & \Res{T2|B8|ql_1d_95_bps} & \Res{T2|B8|fz0_1d_975} & \Res{T2|B8|exc_1d_95_pct} & \Res{T2|B8|kupiec_p} & \Res{T2|B8|bss_dd10d} \\
+B9 & \Res{T2|B9|ql_1d_95_bps} & \Res{T2|B9|fz0_1d_975} & \Res{T2|B9|exc_1d_95_pct} & \Res{T2|B9|kupiec_p} & \Res{T2|B9|bss_dd10d} \\
+B9\_\allowbreak{}smooth & \Res{T2|B9_smooth|ql_1d_95_bps} & \Res{T2|B9_smooth|fz0_1d_975} & \Res{T2|B9_smooth|exc_1d_95_pct} & \Res{T2|B9_smooth|kupiec_p} & \Res{T2|B9_smooth|bss_dd10d} \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Additional accuracy results. Single-draw placebos are Monte Carlo repetition 0. The static oracle uses realized outcomes.}
+\label{tab:accuracy-additional}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\toprule
+\textbf{Method} & \begin{tabular}[b]{@{}c@{}}\textbf{Norm.}\\\textbf{QL}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{1d}\\\textbf{QL95}\end{tabular} & \textbf{$\Delta$ B6 [95\% CI]} & \begin{tabular}[b]{@{}c@{}}\textbf{1d}\\\textbf{FZ0}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{10d}\\\textbf{QL95}\end{tabular} & \textbf{QLIKE} & \textbf{Exc. \%} & \textbf{Kupiec $p$} & \textbf{Imp. \%} \\
+\midrule
+B9\_\allowbreak{}smooth & \Res{T3|B9_smooth|ql_1d_95_norm} & \Res{T3|B9_smooth|ql_1d_95_bps} & \Res{T3|B9_smooth|diff_vs_b6_pct} [\Res{T3|B9_smooth|ci_low}, \Res{T3|B9_smooth|ci_high}] & \Res{T3|B9_smooth|fz0_1d_975} & \Res{T3|B9_smooth|ql_10d_95_bps} & \Res{T3|B9_smooth|qlike_10d} & \Res{T3|B9_smooth|exc_95_pct} & \Res{T3|B9_smooth|kupiec_p} & \Res{T3|B9_smooth|imputed_pct} \\
+P\_\allowbreak{}SHUF (single draw) & \Res{T3|P_SHUF_single_draw_rep0|ql_1d_95_norm} & \Res{T3|P_SHUF_single_draw_rep0|ql_1d_95_bps} & \Res{T3|P_SHUF_single_draw_rep0|diff_vs_b6_pct} [\Res{T3|P_SHUF_single_draw_rep0|ci_low}, \Res{T3|P_SHUF_single_draw_rep0|ci_high}] & \Res{T3|P_SHUF_single_draw_rep0|fz0_1d_975} & \Res{T3|P_SHUF_single_draw_rep0|ql_10d_95_bps} & \Res{T3|P_SHUF_single_draw_rep0|qlike_10d} & \Res{T3|P_SHUF_single_draw_rep0|exc_95_pct} & \Res{T3|P_SHUF_single_draw_rep0|kupiec_p} & \Res{T3|P_SHUF_single_draw_rep0|imputed_pct} \\
+P\_\allowbreak{}DIR (single draw) & \Res{T3|P_DIR_single_draw_rep0|ql_1d_95_norm} & \Res{T3|P_DIR_single_draw_rep0|ql_1d_95_bps} & \Res{T3|P_DIR_single_draw_rep0|diff_vs_b6_pct} [\Res{T3|P_DIR_single_draw_rep0|ci_low}, \Res{T3|P_DIR_single_draw_rep0|ci_high}] & \Res{T3|P_DIR_single_draw_rep0|fz0_1d_975} & \Res{T3|P_DIR_single_draw_rep0|ql_10d_95_bps} & \Res{T3|P_DIR_single_draw_rep0|qlike_10d} & \Res{T3|P_DIR_single_draw_rep0|exc_95_pct} & \Res{T3|P_DIR_single_draw_rep0|kupiec_p} & \Res{T3|P_DIR_single_draw_rep0|imputed_pct} \\
+ORACLE\_\allowbreak{}STATIC & \Res{T3|ORACLE_STATIC|ql_1d_95_norm} & \Res{T3|ORACLE_STATIC|ql_1d_95_bps} & \Res{T3|ORACLE_STATIC|diff_vs_b6_pct} [\Res{T3|ORACLE_STATIC|ci_low}, \Res{T3|ORACLE_STATIC|ci_high}] & \Res{T3|ORACLE_STATIC|fz0_1d_975} & \Res{T3|ORACLE_STATIC|ql_10d_95_bps} & \Res{T3|ORACLE_STATIC|qlike_10d} & \Res{T3|ORACLE_STATIC|exc_95_pct} & \Res{T3|ORACLE_STATIC|kupiec_p} & \Res{T3|ORACLE_STATIC|imputed_pct} \\
+P\_\allowbreak{}DIR (mean of 500) & \Res{T3|P_DIR_MC500_mean|ql_1d_95_norm} & \Res{T3|P_DIR_MC500_mean|ql_1d_95_bps} & \Res{T3|P_DIR_MC500_mean|diff_vs_b6_pct} [\Res{T3|P_DIR_MC500_mean|ci_low}, \Res{T3|P_DIR_MC500_mean|ci_high}] & \Res{T3|P_DIR_MC500_mean|fz0_1d_975} & \Res{T3|P_DIR_MC500_mean|ql_10d_95_bps} & \Res{T3|P_DIR_MC500_mean|qlike_10d} & \Res{T3|P_DIR_MC500_mean|exc_95_pct} & \Res{T3|P_DIR_MC500_mean|kupiec_p} & \Res{T3|P_DIR_MC500_mean|imputed_pct} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

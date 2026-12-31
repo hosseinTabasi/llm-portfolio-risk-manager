@@ -1,0 +1,57 @@
+{
+  "total_calls": 240,
+  "pass_checks": {
+    "qwen3-8b": {
+      "n_calls": 80,
+      "usable_pct": 100.0,
+      "imputed_n": 0,
+      "parse_schema_fail_pct": 0.0,
+      "missing_log_fields_n": 0,
+      "m2_handoff_ok_n": "40/40",
+      "rationale_eq_500_n": 0,
+      "pass_usable_ge_95": true,
+      "pass_schema_le_2": true,
+      "pass_all_log_fields": true,
+      "pass_no_500_cutoff": true
+    },
+    "granite-3.3-8b": {
+      "n_calls": 80,
+      "usable_pct": 100.0,
+      "imputed_n": 0,
+      "parse_schema_fail_pct": 2.5,
+      "missing_log_fields_n": 0,
+      "m2_handoff_ok_n": "40/40",
+      "rationale_eq_500_n": 0,
+      "pass_usable_ge_95": true,
+      "pass_schema_le_2": false,
+      "pass_all_log_fields": true,
+      "pass_no_500_cutoff": true
+    },
+    "phi-4-mini": {
+      "n_calls": 80,
+      "usable_pct": 100.0,
+      "imputed_n": 0,
+      "parse_schema_fail_pct": 5.0,
+      "missing_log_fields_n": 0,
+      "m2_handoff_ok_n": "40/40",
+      "rationale_eq_500_n": 0,
+      "pass_usable_ge_95": true,
+      "pass_schema_le_2": false,
+      "pass_all_log_fields": true,
+      "pass_no_500_cutoff": true
+    }
+  },
+  "runtime_projection": {
+    "main_calls_per_model": 2590,
+    "qwen3_4b_calls": 336,
+    "sec_per_call": {
+      "qwen3-8b": 3.965,
+      "granite-3.3-8b": 5.313,
+      "phi-4-mini": 2.933
+    },
+    "raw_single_t4_hrs": 9.1,
+    "buffered_1_4x_single_t4_hrs": 12.74,
+    "kaggle_t4x2_session_hrs": 6.37,
+    "passes_under_20h_gate": true
+  }
+}

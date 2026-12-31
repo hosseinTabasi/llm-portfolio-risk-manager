@@ -1,0 +1,39 @@
+\section{Methodology and Experimental Design}
+\label{sec:method}
+
+\subsection{Data, Portfolios, and Point-in-Time Timing}
+\label{sec:data}
+The universe comprises 20 assets: 18 exchange-traded funds (ETFs), Bitcoin, and Ether. Eight portfolios are rebalanced weekly with weights drifting between rebalances: P1 equal-weights all assets; P2 holds 60\% SPY and 40\% IEF; P3 uses 60-day inverse volatility; P4 concentrates in US technology/equities; P5 combines cryptocurrencies (40\% Bitcoin, 20\% Ether) with SPY and IEF; P6 is defensive equity--bond; and P7--P8 use fixed random Dirichlet weights. In a development-window cross-check, daily Coinbase and Yahoo returns correlate at 0.995 (Bitcoin) and 0.996 (Ether), with five-day correlations of 0.999; ETF prices are checked indirectly against FRED series for six ETFs.
+
+Macroeconomic inputs respect publication lags: VIX, 10-year and 2-year Treasury yields, their spread, and the Baa credit spread are lagged one NYSE trading day; the broad dollar index is lagged five days; CPI, unemployment, and payrolls use the latest ALFRED vintage strictly before the decision date. Missing daily values are forward-filled at most five days and never back-filled. FOMC statements are excluded except in the exploratory descriptive variant.
+
+The evaluation splits into a pre-cutoff window (used only in E2), a development window (used to tune B9 and compute each portfolio's normalization denominator $\mu^{\mathrm{dev}}_{\mathrm{B6},p}$), and a strictly post-cutoff primary test window of 404 trading days (85 weekly decision dates from May 2025 through December 2026), strictly after the conservative knowledge cutoffs of all pinned LLMs. Decisions made at $t_w$ apply to origin dates in $[t_w, t_{w+1})$. Full design details and pinned model revisions appear in the online appendix.
+
+\subsection{Candidates, Comparators, and LLM Systems}
+The nine candidate models are: B1 (historical simulation), B2a/B2b (normal and Student-$t$ parametric, 500-day windows), B3 (RiskMetrics EWMA~\cite{riskmetrics1996}, $\lambda=0.94$), B4a/B4b (GARCH(1,1)~\cite{engle1982,bollerslev1986} and GJR-GARCH(1,1)~\cite{glosten1993} with Student-$t$ innovations, refitted daily on 1,000 days), B5 (filtered historical simulation), B\_HAR (HAR-RV regression~\cite{corsi2009har}), and B7\_QR (monthly LightGBM quantile regression on volatility-scaled targets).
+
+Three non-LLM combiners serve as comparators: B6 assigns static equal weights $1/9$; B8 selects weekly the single candidate with lowest trailing 130-day one-day 95\% VaR pinball loss; and B9 updates weights continuously via Hedge/exponential weighting~\cite{cesabianchi2006plg}:
+\begin{equation}
+w'_{k,w}=\frac{w_{k,w-1}\exp(-\eta\,\bar L_{k,w-1}/\mu^{\mathrm{dev}}_{\mathrm{B6},p})}
+{\sum_j w_{j,w-1}\exp(-\eta\,\bar L_{j,w-1}/\mu^{\mathrm{dev}}_{\mathrm{B6},p})},
+\quad w_{k,w}=(1-\gamma)w'_{k,w}+\frac{\gamma}{9},
+\end{equation}
+tuned on the development window to $\eta=5, \gamma=0$ (with B9\_smooth at $\eta=1, \gamma=0.02$ as a robustness check).
+
+The primary LLMs are Qwen3-8B, Granite-3.3-8B, and Phi-4-mini (Qwen3-4B is added in E6 for a size check), served via vLLM with structured JSON schemas at temperature zero (except two temperature-0.7 repeats in E4) and Qwen thinking modes disabled. Each weekly briefing reports trailing portfolio statistics, macro indicators, and candidate forecasts and trailing errors. \textbf{M1} (single proposer) outputs a regime label, rationale, and nine weights. \textbf{M2} (proposer--critic) passes the same LLM the briefing plus M1's normalized weights, rationale, effective $N$, combined VaR relative to B6, and weighted exceedances, asking it to \texttt{keep} or \texttt{revise} (without access to B8 or B9). Schema-valid nonnegative weights summing in $[0.25, 4]$ are normalized to sum to one; failures trigger at most one temperature-zero repair call, after which the cell is imputed with B6 equal weights. Across all four experimental stages, only \textbf{8 of 8,514 calls} were imputed (all Phi-4-mini M1: 5/4,080 in E1, 2 in E2 \texttt{post\_anon}, and 1 in E4 \texttt{R2}). VaR (95\%, 97.5\%, 99\%), ES (97.5\%), and 10-day drawdown probability are convex combinations of daily candidate forecasts, preserving quantile ordering and $\mathrm{ES}_{97.5}\ge\mathrm{VaR}_{97.5}$~\cite{fissler2016,patton2019}; 10-day volatility is the square root of weighted candidate variances.
+
+\subsection{Statistical Protocol and Experimental Suite}
+The primary loss is one-day 95\% VaR pinball loss~\cite{diebold1995}, $L(y,v) = (0.95 - \mathbf{1}\{y<v\})(y-v)$ for positive loss $y$. On each E1 day ($M=3$ LLMs, $P=8$ portfolios; 4,080 calls), the pooled normalized loss difference relative to B6 is
+\begin{equation}
+d_t=\frac{1}{MP}\sum_{m=1}^{M}\sum_{p=1}^{P}
+\frac{L_{m,p,t}-L_{\mathrm{B6},p,t}}{\mu^{\mathrm{dev}}_{\mathrm{B6},p}},
+\end{equation}
+where negative values favor the LLM.
+
+Confirmatory family \textbf{F1} (RQ1) tests pooled M1 and pooled M2 against B6 via Harvey--Leybourne--Newbold Diebold--Mariano tests~\cite{harvey1997hln} (Bartlett Newey--West variance, lag 14), requiring Holm-adjusted $p\le 0.05$ ($m=2$) and a 95\% moving-block bootstrap CI (15-day blocks, 5,000 resamples) excluding zero. Equivalence within $\pm 5\%$ is evaluated via two one-sided tests (TOST) on both primary (imputed) and valid-only series. Confirmatory family \textbf{F2} (RQ2) uses an intersection--union test (IUT) requiring M2 to beat M1, B8, and B9 simultaneously ($p_{\mathrm{IUT}} = \max\{p_{\mathrm{M1}}, p_{\mathrm{B8}}, p_{\mathrm{B9}}\}$). Secondary family \textbf{F3} (98 tests) applies Benjamini--Hochberg FDR control at $q=0.05$. We also report the Model Confidence Set (MCS) at 90\% and 75\%~\cite{hansen2011}, two 500-draw placebos (\texttt{P\_SHUF} permuting each LLM's weekly weights across weeks; \texttt{P\_DIR} drawing uniform Dirichlet weights), and two hindsight oracles (\texttt{ORACLE\_WK} weekly best candidate; \texttt{ORACLE\_STATIC} full-sample convex optimum).
+
+\textbf{Secondary experiments (E2--E6).}
+\textbf{E2} (RQ3) compares 26 pre-cutoff and 26 post-cutoff dates on P2, P4, P5, and P6 under named and anonymized briefings (assets and dates masked, macro standardized), testing $\mathrm{DiD}_{\mathrm{time}} = A(\text{pre, named}) - A(\text{post, named})$ alongside identification and self-reported recall probes. \textbf{E3} evaluates 10-day drawdown Brier skill scores (BSS), VaR/ES backtests~\cite{kupiec1995,christoffersen1998,acerbi2014}, effective $N$, turnover, and rationale grounding; because automated regex matching can miss semantic errors, we conducted a blinded non-independent rationale audit by two AI raters on 60 E1 items (10 per model--system). \textbf{E4} runs two temperature-0.7 repeats and four perturbations on P4--P6 over 12 weeks (PT1 volatility/drawdown shock, PT2 correlation/credit shock, PT3 irrelevant sentence, PT4 inconsistent volatility) against a 216-call temperature-zero reorder noise floor (plain L1 $= \sum_k |\Delta w_k|$). \textbf{E5} tests high- vs.\ low-volatility regime DiD and volatility-target/VaR-limit overlays at 0, 10, and 25 bp one-way costs. \textbf{E6} runs holding-period, LOPO, split-half, alternative-comparator, Coinbase-P5, top-1 selection (288 calls), Qwen3-4B (336 calls), and an exploratory descriptive FOMC variant (192 calls on P2/P6, excluded from F3).
+
+\textbf{Execution and dev-check parity.}
+Each model ran on a single platform (Kaggle T4 $\times$ 2). In the pre-run development check (77 usable Kaggle calls), all 24 M1 prompt hashes matched the Colab pilot, while 9/24 M2 hashes differed because M2 prompts embed M1 outputs. Across the 39 identical-prompt calls, $66.7\%$ stayed within L1 $\le 0.10$ with mean L1 $0.2063$ (Qwen3-8B: $61.5\%, 0.2170$; Granite-3.3-8B: $36.4\%, 0.3843$; Phi-4-mini: $93.3\%, 0.0667$); across all 48 matched calls, $54.2\%$ were within L1 $\le 0.10$ (mean L1 $0.2839$).

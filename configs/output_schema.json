@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RiskForecast",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "var_1d_95", "var_1d_99", "var_10d_95", "var_10d_99",
+    "es_1d_975", "es_10d_975", "vol_10d", "p_drawdown_10d"
+  ],
+  "properties": {
+    "var_1d_95":  {"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.0},
+    "var_1d_99":  {"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.0},
+    "var_1d_975": {"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.0},
+    "var_10d_95": {"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.5},
+    "var_10d_99": {"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.5},
+    "var_10d_975":{"type": "number", "exclusiveMinimum": -0.5, "maximum": 1.5},
+    "es_1d_975":  {"type": "number", "exclusiveMinimum": 0, "maximum": 1.5},
+    "es_10d_975": {"type": "number", "exclusiveMinimum": 0, "maximum": 3.0},
+    "vol_10d":    {"type": "number", "exclusiveMinimum": 0, "maximum": 3.0},
+    "p_drawdown_10d": {"type": "number", "minimum": 0, "maximum": 1},
+    "top_risk_contributors": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+    "rationale": {"type": "string", "maxLength": 1200},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

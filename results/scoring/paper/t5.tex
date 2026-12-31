@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Calibration, weight dynamics, grounding, and economic overlays. Grounding is the share of rationales without numeric contradictions. Regime DiD is high- minus low-volatility normalized loss difference versus B6 (\%). Sharpe ratios use a 10 bp one-way cost. A dash denotes a quantity not recorded for that row.}
+\label{tab:calibration}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+\textbf{Method} & \textbf{BSS} & \textbf{Eff. $N$} & \textbf{Turnover} & \textbf{Grounded \%} & \textbf{Regime DiD [95\% CI]} & \begin{tabular}[b]{@{}c@{}}\textbf{Vol.}\\\textbf{Sharpe}\end{tabular} & \begin{tabular}[b]{@{}c@{}}\textbf{VaR}\\\textbf{Sharpe}\end{tabular} \\
+\midrule
+Qwen3-8B M1 & \Res{T6|qwen3-8b_M1|bss_dd10d} & \Res{T6|qwen3-8b_M1|mean_effective_n} & \Res{T6|qwen3-8b_M1|mean_l1_turnover} & \Res{T6|qwen3-8b_M1|grounding_0contra_pct} & -- & -- & -- \\
+Qwen3-8B M2 & \Res{T6|qwen3-8b_M2|bss_dd10d} & \Res{T6|qwen3-8b_M2|mean_effective_n} & \Res{T6|qwen3-8b_M2|mean_l1_turnover} & \Res{T6|qwen3-8b_M2|grounding_0contra_pct} & -- & -- & -- \\
+Granite-8B M1 & \Res{T6|granite-3.3-8b_M1|bss_dd10d} & \Res{T6|granite-3.3-8b_M1|mean_effective_n} & \Res{T6|granite-3.3-8b_M1|mean_l1_turnover} & \Res{T6|granite-3.3-8b_M1|grounding_0contra_pct} & -- & -- & -- \\
+Granite-8B M2 & \Res{T6|granite-3.3-8b_M2|bss_dd10d} & \Res{T6|granite-3.3-8b_M2|mean_effective_n} & \Res{T6|granite-3.3-8b_M2|mean_l1_turnover} & \Res{T6|granite-3.3-8b_M2|grounding_0contra_pct} & -- & -- & -- \\
+Phi-4-mini M1 & \Res{T6|phi-4-mini_M1|bss_dd10d} & \Res{T6|phi-4-mini_M1|mean_effective_n} & \Res{T6|phi-4-mini_M1|mean_l1_turnover} & \Res{T6|phi-4-mini_M1|grounding_0contra_pct} & -- & -- & -- \\
+Phi-4-mini M2 & \Res{T6|phi-4-mini_M2|bss_dd10d} & \Res{T6|phi-4-mini_M2|mean_effective_n} & \Res{T6|phi-4-mini_M2|mean_l1_turnover} & \Res{T6|phi-4-mini_M2|grounding_0contra_pct} & -- & -- & -- \\
+Pooled M1 & \Res{T6|Pooled_M1|bss_dd10d} & \Res{T6|Pooled_M1|mean_effective_n} & \Res{T6|Pooled_M1|mean_l1_turnover} & \Res{T6|Pooled_M1|grounding_0contra_pct} & \Res{T8|Pooled_M1/vol_target/10bps|did_regime_pct} [\Res{T8|Pooled_M1/vol_target/10bps|regime_ci_low}, \Res{T8|Pooled_M1/vol_target/10bps|regime_ci_high}] & \Res{T8|Pooled_M1/vol_target/10bps|sharpe} & \Res{T8|Pooled_M1/var_limit/10bps|sharpe} \\
+Pooled M2 & \Res{T6|Pooled_M2|bss_dd10d} & \Res{T6|Pooled_M2|mean_effective_n} & \Res{T6|Pooled_M2|mean_l1_turnover} & \Res{T6|Pooled_M2|grounding_0contra_pct} & \Res{T8|Pooled_M2/vol_target/10bps|did_regime_pct} [\Res{T8|Pooled_M2/vol_target/10bps|regime_ci_low}, \Res{T8|Pooled_M2/vol_target/10bps|regime_ci_high}] & \Res{T8|Pooled_M2/vol_target/10bps|sharpe} & \Res{T8|Pooled_M2/var_limit/10bps|sharpe} \\
+B6 & \Res{T6|B6|bss_dd10d} & \Res{T6|B6|mean_effective_n} & \Res{T6|B6|mean_l1_turnover} & \Res{T6|B6|grounding_0contra_pct} & \Res{T8|B6/vol_target/10bps|did_regime_pct} [\Res{T8|B6/vol_target/10bps|regime_ci_low}, \Res{T8|B6/vol_target/10bps|regime_ci_high}] & \Res{T8|B6/vol_target/10bps|sharpe} & \Res{T8|B6/var_limit/10bps|sharpe} \\
+B9 & \Res{T6|B9|bss_dd10d} & \Res{T6|B9|mean_effective_n} & \Res{T6|B9|mean_l1_turnover} & \Res{T6|B9|grounding_0contra_pct} & \Res{T8|B9/vol_target/10bps|did_regime_pct} [\Res{T8|B9/vol_target/10bps|regime_ci_low}, \Res{T8|B9/vol_target/10bps|regime_ci_high}] & \Res{T8|B9/vol_target/10bps|sharpe} & \Res{T8|B9/var_limit/10bps|sharpe} \\
+B9\_\allowbreak{}smooth & \Res{T6|B9_smooth|bss_dd10d} & \Res{T6|B9_smooth|mean_effective_n} & \Res{T6|B9_smooth|mean_l1_turnover} & \Res{T6|B9_smooth|grounding_0contra_pct} & \Res{T8|B9_smooth/vol_target/10bps|did_regime_pct} [\Res{T8|B9_smooth/vol_target/10bps|regime_ci_low}, \Res{T8|B9_smooth/vol_target/10bps|regime_ci_high}] & \Res{T8|B9_smooth/vol_target/10bps|sharpe} & \Res{T8|B9_smooth/var_limit/10bps|sharpe} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

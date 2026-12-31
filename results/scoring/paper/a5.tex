@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Exploratory FOMC comparison with the same E1 cells, restricted to each selected holding week. Descriptive only; excluded from F3.}
+\label{tab:fomc}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Cells} & \textbf{$\Delta$ QL (\%)} & \textbf{Median L1} & \textbf{Mean L1} & \textbf{Noise median L1} & \textbf{Noise mean L1} \\
+\midrule
+Qwen3-8B M1 & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M1_vs_E1|noise_floor_mean_l1} \\
+Granite-8B M1 & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1|noise_floor_mean_l1} \\
+Phi-4-mini M1 & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M1_vs_E1|noise_floor_mean_l1} \\
+Pooled M1 & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M1_vs_E1|noise_floor_mean_l1} \\
+Qwen3-8B M2 & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_qwen3-8b_M2_vs_E1|noise_floor_mean_l1} \\
+Granite-8B M2 & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1|noise_floor_mean_l1} \\
+Phi-4-mini M2 & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_phi-4-mini_M2_vs_E1|noise_floor_mean_l1} \\
+Pooled M2 & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|fomc_n_cells} & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|diff_pct} & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|fomc_median_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|fomc_mean_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|noise_floor_median_l1} & \Res{T9|E6_FOMC_exploratory_Pooled_M2_vs_E1|noise_floor_mean_l1} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

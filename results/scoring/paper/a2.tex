@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Repeat stability and stress tests. Primary L1 is $\sum_k|\Delta w_k|$; halved L1 is secondary. PT columns are percentages.}
+\label{tab:stability}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{$n$} & \textbf{L1} & \textbf{L1 / 2} & \textbf{VaR CV} & \textbf{PT1} & \textbf{PT2} & \textbf{PT3} & \textbf{PT4 flag} \\
+\midrule
+Qwen3-8B M1 & \Res{T7|qwen3-8b/M1|n_repeat_cells} & \Res{T7|qwen3-8b/M1|median_repeat_l1} & \Res{T7|qwen3-8b/M1|median_repeat_l1_halved} & \Res{T7|qwen3-8b/M1|median_var_cv} & \Res{T7|qwen3-8b/M1|pt1_pass_pct} & \Res{T7|qwen3-8b/M1|pt2_pass_pct} & \Res{T7|qwen3-8b/M1|pt3_invariance_pct} & \Res{T7|qwen3-8b/M1|pt4_flag_pct} \\
+Qwen3-8B M2 & \Res{T7|qwen3-8b/M2|n_repeat_cells} & \Res{T7|qwen3-8b/M2|median_repeat_l1} & \Res{T7|qwen3-8b/M2|median_repeat_l1_halved} & \Res{T7|qwen3-8b/M2|median_var_cv} & \Res{T7|qwen3-8b/M2|pt1_pass_pct} & \Res{T7|qwen3-8b/M2|pt2_pass_pct} & \Res{T7|qwen3-8b/M2|pt3_invariance_pct} & \Res{T7|qwen3-8b/M2|pt4_flag_pct} \\
+Granite-8B M1 & \Res{T7|granite-3.3-8b/M1|n_repeat_cells} & \Res{T7|granite-3.3-8b/M1|median_repeat_l1} & \Res{T7|granite-3.3-8b/M1|median_repeat_l1_halved} & \Res{T7|granite-3.3-8b/M1|median_var_cv} & \Res{T7|granite-3.3-8b/M1|pt1_pass_pct} & \Res{T7|granite-3.3-8b/M1|pt2_pass_pct} & \Res{T7|granite-3.3-8b/M1|pt3_invariance_pct} & \Res{T7|granite-3.3-8b/M1|pt4_flag_pct} \\
+Granite-8B M2 & \Res{T7|granite-3.3-8b/M2|n_repeat_cells} & \Res{T7|granite-3.3-8b/M2|median_repeat_l1} & \Res{T7|granite-3.3-8b/M2|median_repeat_l1_halved} & \Res{T7|granite-3.3-8b/M2|median_var_cv} & \Res{T7|granite-3.3-8b/M2|pt1_pass_pct} & \Res{T7|granite-3.3-8b/M2|pt2_pass_pct} & \Res{T7|granite-3.3-8b/M2|pt3_invariance_pct} & \Res{T7|granite-3.3-8b/M2|pt4_flag_pct} \\
+Phi-4-mini M1 & \Res{T7|phi-4-mini/M1|n_repeat_cells} & \Res{T7|phi-4-mini/M1|median_repeat_l1} & \Res{T7|phi-4-mini/M1|median_repeat_l1_halved} & \Res{T7|phi-4-mini/M1|median_var_cv} & \Res{T7|phi-4-mini/M1|pt1_pass_pct} & \Res{T7|phi-4-mini/M1|pt2_pass_pct} & \Res{T7|phi-4-mini/M1|pt3_invariance_pct} & \Res{T7|phi-4-mini/M1|pt4_flag_pct} \\
+Phi-4-mini M2 & \Res{T7|phi-4-mini/M2|n_repeat_cells} & \Res{T7|phi-4-mini/M2|median_repeat_l1} & \Res{T7|phi-4-mini/M2|median_repeat_l1_halved} & \Res{T7|phi-4-mini/M2|median_var_cv} & \Res{T7|phi-4-mini/M2|pt1_pass_pct} & \Res{T7|phi-4-mini/M2|pt2_pass_pct} & \Res{T7|phi-4-mini/M2|pt3_invariance_pct} & \Res{T7|phi-4-mini/M2|pt4_flag_pct} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

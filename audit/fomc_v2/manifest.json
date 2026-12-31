@@ -1,0 +1,315 @@
+{
+  "run_id": "e6-fomc-1",
+  "dataset": "hosseintabasi/agentic-risk-v2-e6-fomc-1",
+  "bundle_id": "4052327ffac53ec1f87bbeed3db2f819314eb6608d680a8908ea8367e9a98a1b",
+  "source_bundle_id": "b5ed0b578fb230ad9d500e557d4691716df91a19c5d3b5bf126e6e841e0661c6",
+  "experiment": "e6",
+  "condition": "fomc",
+  "models": [
+    "qwen3-8b",
+    "granite-3.3-8b",
+    "phi-4-mini"
+  ],
+  "default_models_if_models_omitted": [
+    "granite-3.3-8b",
+    "phi-4-mini",
+    "qwen3-4b",
+    "qwen3-8b"
+  ],
+  "portfolios": [
+    "P2",
+    "P6"
+  ],
+  "systems": [
+    "M1",
+    "M2"
+  ],
+  "decision_dates": [
+    "2025-05-07",
+    "2025-06-06",
+    "2025-07-18",
+    "2025-08-22",
+    "2025-10-03",
+    "2025-11-14",
+    "2025-12-19",
+    "2026-01-30",
+    "2026-03-06",
+    "2026-04-17",
+    "2026-05-29",
+    "2026-07-02",
+    "2026-08-14",
+    "2026-09-18",
+    "2026-10-30",
+    "2026-12-11"
+  ],
+  "date_indices": [
+    0,
+    5,
+    11,
+    16,
+    22,
+    28,
+    33,
+    39,
+    44,
+    50,
+    56,
+    61,
+    67,
+    72,
+    78,
+    84
+  ],
+  "date_rule": "np.linspace(0, 84, 16, dtype=int) over the 85 sorted E1 decision dates",
+  "records": 32,
+  "total_calls": 192,
+  "batch_size": 16,
+  "shards": 1,
+  "seed": "Copied unchanged from the paired E1 record for the same portfolio and decision date.",
+  "block_placement": "Appended to the end of the exact E1 data_block, after a blank line. M1 and M2 both receive data_block, so both see the block.",
+  "extract_rule": "Decode the saved federalreserve.gov HTML, drop site chrome, the release timestamp, the vote-release preamble, and everything from the voting paragraphs onward. Join remaining body lines so HTML line breaks do not split sentences. Put the sentence containing the federal funds target-range decision first, then fill with the opening sentences of the statement body, skipping that decision sentence, up to 100 whitespace-separated words. If the next sentence would pass 100 words, take only its leading words so the extract reaches 100 words.",
+  "coverage": {
+    "corpus_files": 70,
+    "policy_statements_in_corpus": 66,
+    "calendar_2025_2026_statement_links": [
+      "20250129",
+      "20250319",
+      "20250507",
+      "20250618",
+      "20250730",
+      "20250822",
+      "20250917",
+      "20251029",
+      "20251210",
+      "20260128",
+      "20260318",
+      "20260429",
+      "20260617",
+      "20260729",
+      "20260916",
+      "20261028",
+      "20261209"
+    ],
+    "corpus_2025_2026_policy_dates": [
+      "20250129",
+      "20250319",
+      "20250507",
+      "20250618",
+      "20250730",
+      "20250917",
+      "20251029",
+      "20251210",
+      "20260128",
+      "20260318",
+      "20260429",
+      "20260617",
+      "20260729",
+      "20260916",
+      "20261028",
+      "20261209"
+    ],
+    "missing_policy_statements": [],
+    "excluded_non_policy": [
+      {
+        "file": "monetary20250822a.htm",
+        "title": "Federal Reserve Board - Federal Open Market Committee announces approval of updates to its Statement on Longer-Run Goals and Monetary Policy Strategy"
+      }
+    ],
+    "fetched_gaps": [],
+    "complete": true
+  },
+  "per_model": {
+    "qwen3-8b": {
+      "calls": 64,
+      "conditions_filter": ""
+    },
+    "granite-3.3-8b": {
+      "calls": 64,
+      "conditions_filter": ""
+    },
+    "phi-4-mini": {
+      "calls": 64,
+      "conditions_filter": ""
+    }
+  },
+  "manifest": [
+    {
+      "decision_date": "2025-05-07",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+      "source_file": "monetary20250319a.htm",
+      "release_date": "2025-03-19",
+      "age_days": 49,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent. Recent indicators suggest that economic activity has continued to expand at a solid pace. The unemployment rate has stabilized at a low level in recent months, and labor market conditions remain solid. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty around the economic outlook has increased. The Committee is attentive to the risks to both sides of its dual mandate. In",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-06-06",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm",
+      "source_file": "monetary20250507a.htm",
+      "release_date": "2025-05-07",
+      "age_days": 30,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent. Although swings in net exports have affected the data, recent indicators suggest that economic activity has continued to expand at a solid pace. The unemployment rate has stabilized at a low level in recent months, and labor market conditions remain solid. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook has increased further. The Committee is attentive to",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-07-18",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+      "source_file": "monetary20250618a.htm",
+      "release_date": "2025-06-18",
+      "age_days": 30,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent. Although swings in net exports have affected the data, recent indicators suggest that economic activity has continued to expand at a solid pace. The unemployment rate remains low, and labor market conditions remain solid. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook has diminished but remains elevated. The Committee is attentive to the risks to both sides",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-08-22",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+      "source_file": "monetary20250730a.htm",
+      "release_date": "2025-07-30",
+      "age_days": 23,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent. Although swings in net exports continue to affect the data, recent indicators suggest that growth of economic activity moderated in the first half of the year. The unemployment rate remains low, and labor market conditions remain solid. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The Committee is attentive to the risks to both sides",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 4-1/4 to 4-1/2 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-10-03",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+      "source_file": "monetary20250917a.htm",
+      "release_date": "2025-09-17",
+      "age_days": 16,
+      "extract": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. Recent indicators suggest that growth of economic activity moderated in the first half of the year. Job gains have slowed, and the unemployment rate has edged up but remains low. Inflation has moved up and remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-11-14",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+      "source_file": "monetary20251029a.htm",
+      "release_date": "2025-10-29",
+      "age_days": 16,
+      "extract": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent. Available indicators suggest that economic activity has been expanding at a moderate pace. Job gains have slowed this year, and the unemployment rate has edged up but remained low through August; more recent indicators are consistent with these developments. Inflation has moved up since earlier in the year and remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2025-12-19",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+      "source_file": "monetary20251210a.htm",
+      "release_date": "2025-12-10",
+      "age_days": 9,
+      "extract": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-1/2 to 3-3/4 percent. Available indicators suggest that economic activity has been expanding at a moderate pace. Job gains have slowed this year, and the unemployment rate has edged up through September. More recent indicators are consistent with these developments. Inflation has moved up since earlier in the year and remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals and in light of the shift in the balance of risks, the Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-1/2 to 3-3/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-01-30",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "source_file": "monetary20260128a.htm",
+      "release_date": "2026-01-28",
+      "age_days": 2,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. Available indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, and the unemployment rate has shown some signs of stabilization. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The Committee is attentive to the risks to both sides of its dual mandate. In considering the extent and",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-03-06",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "source_file": "monetary20260128a.htm",
+      "release_date": "2026-01-28",
+      "age_days": 37,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. Available indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, and the unemployment rate has shown some signs of stabilization. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The Committee is attentive to the risks to both sides of its dual mandate. In considering the extent and",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-04-17",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+      "source_file": "monetary20260318a.htm",
+      "release_date": "2026-03-18",
+      "age_days": 30,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. Available indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, and the unemployment rate has been little changed in recent months. Inflation remains somewhat elevated. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Uncertainty about the economic outlook remains elevated. The implications of developments in the Middle East for the U.S. economy are uncertain. The Committee is attentive",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-05-29",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "source_file": "monetary20260429a.htm",
+      "release_date": "2026-04-29",
+      "age_days": 30,
+      "extract": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent. Recent indicators suggest that economic activity has been expanding at a solid pace. Job gains have remained low, on average, and the unemployment rate has been little changed in recent months. Inflation is elevated, in part reflecting the recent increase in global energy prices. The Committee seeks to achieve maximum employment and inflation at the rate of 2 percent over the longer run. Developments in the Middle East are contributing to a high level of uncertainty about",
+      "extract_word_count": 100,
+      "decision_sentence": "In support of its goals, the Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-07-02",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "source_file": "monetary20260617a.htm",
+      "release_date": "2026-06-17",
+      "age_days": 15,
+      "extract": "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate. The Committee reaffirmed its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a solid pace despite elevated uncertainty that owes, in part, to the conflict in the Middle East. Productivity growth and capital investment are strong. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that have",
+      "extract_word_count": 100,
+      "decision_sentence": "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-08-14",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "source_file": "monetary20260729a.htm",
+      "release_date": "2026-07-29",
+      "age_days": 16,
+      "extract": "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a solid pace despite elevated uncertainty that owes, in part, to the conflict in the Middle East. Productivity growth and capital investment are strong. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that",
+      "extract_word_count": 100,
+      "decision_sentence": "The Committee decided to maintain the target range for the federal funds rate at 3-1/2 to 3-3/4 percent, in support of the Federal Reserve's dual mandate.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-09-18",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "source_file": "monetary20260916a.htm",
+      "release_date": "2026-09-16",
+      "age_days": 2,
+      "extract": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a solid pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated. Today's policy action will support a",
+      "extract_word_count": 100,
+      "decision_sentence": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-10-30",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "source_file": "monetary20261028a.htm",
+      "release_date": "2026-10-28",
+      "age_days": 2,
+      "extract": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated. The accumulation of more information will help the Committee determine",
+      "extract_word_count": 100,
+      "decision_sentence": "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+      "contains_decision": true
+    },
+    {
+      "decision_date": "2026-12-11",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source_file": "monetary20261209a.htm",
+      "release_date": "2026-12-09",
+      "age_days": 2,
+      "extract": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Economic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little. Inflation remains elevated. Today's policy action will help support",
+      "extract_word_count": 100,
+      "decision_sentence": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.",
+      "contains_decision": true
+    }
+  ],
+  "command": "python -u runners/kaggle/controller.py --run-id e6-fomc-1 --experiments e6 --models qwen3-8b,granite-3.3-8b,phi-4-mini --shards 1 --batch-size 16 --bundle runners/kaggle/diagnostics/e6-fomc-1/bundle --runs-dir runners/kaggle/runs --execute --approved-test-launch",
+  "call_id_example": "e6|granite-3.3-8b|M1|fomc|P2|2025-05-07"
+}

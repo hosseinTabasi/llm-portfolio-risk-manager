@@ -1,0 +1,70 @@
+{
+  "total_calls": 240,
+  "overall_valid_calls": 146,
+  "overall_valid_pct": 60.83,
+  "projected_single_t4_hrs": 16.53,
+  "projected_single_t4_hrs_1_4x_buffer": 23.14,
+  "projected_kaggle_t4x2_session_hrs_1_4x_buffer": 11.57,
+  "per_model_projection": {
+    "qwen3-8b": {
+      "measured_s_per_call": 5.3,
+      "base_calls": 2590,
+      "single_t4_hrs": 4.26
+    },
+    "granite-3.3-8b": {
+      "measured_s_per_call": 9.96,
+      "base_calls": 2590,
+      "single_t4_hrs": 7.62
+    },
+    "phi-4-mini": {
+      "measured_s_per_call": 4.94,
+      "base_calls": 2590,
+      "single_t4_hrs": 4.0
+    },
+    "qwen3-4b_est": {
+      "measured_s_per_call": 5.3,
+      "base_calls": 336,
+      "single_t4_hrs": 0.64
+    }
+  },
+  "imputed_breakdown": {
+    "qwen3-8b|M1|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "qwen3-8b|M1|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "qwen3-8b|M2|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "qwen3-8b|M2|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 2,
+    "qwen3-8b|M2|initial=weights sum to 1.2000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "qwen3-8b|M2|initial=weights sum to 0.9000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M1|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 7,
+    "granite-3.3-8b|M1|initial=weights sum to 0.7000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M1|initial=weights sum to 1.0300 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M1|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "granite-3.3-8b|M1|initial=weights sum to 1.1500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M1|initial=weights sum to 0.9000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M1|initial=weights sum to 0.7500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 0.9000 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "granite-3.3-8b|M2|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "granite-3.3-8b|M2|initial=weights sum to 1.0300 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 0.9500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "granite-3.3-8b|M2|initial=weights sum to 1.2000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 1.1500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 1.0900 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 1.3200 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "granite-3.3-8b|M2|initial=weights sum to 0.8500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "phi-4-mini|M1|initial=weights sum to 0.9500 (outside 1.0 +/- 0.02); repair=weights s": 6,
+    "phi-4-mini|M1|initial=weights sum to 0.7500 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "phi-4-mini|M1|initial=weights sum to 0.7000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "phi-4-mini|M1|initial=weights sum to 0.9000 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "phi-4-mini|M1|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 2,
+    "phi-4-mini|M1|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "phi-4-mini|M1|initial=weights sum to 1.1500 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "phi-4-mini|M2|initial=weights sum to 0.7000 (outside 1.0 +/- 0.02); repair=weights s": 2,
+    "phi-4-mini|M2|initial=weights sum to 0.9000 (outside 1.0 +/- 0.02); repair=weights s": 11,
+    "phi-4-mini|M2|initial=weights sum to 0.4500 (outside 1.0 +/- 0.02); repair=weights s": 9,
+    "phi-4-mini|M2|initial=weights sum to 0.7500 (outside 1.0 +/- 0.02); repair=weights s": 3,
+    "phi-4-mini|M2|initial=weights sum to 0.8500 (outside 1.0 +/- 0.02); repair=weights s": 4,
+    "phi-4-mini|M2|initial=weights sum to 1.1000 (outside 1.0 +/- 0.02); repair=weights s": 1,
+    "phi-4-mini|M2|initial=weights sum to 0.9500 (outside 1.0 +/- 0.02); repair=weights s": 2,
+    "phi-4-mini|M2|initial=weights sum to 1.0500 (outside 1.0 +/- 0.02); repair=weights s": 1
+  }
+}

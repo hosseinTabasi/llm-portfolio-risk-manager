@@ -1,0 +1,11 @@
+{
+  "scoring_commit": "d7a2b1e8f2375e0dfbbc5541a17577bc7b7eaf8c",
+  "started_at": "2026-12-31T09:47:43+05:30",
+  "finished_at": "2026-12-31T09:48:18+05:30",
+  "exit_code": 0,
+  "n_perm": 500,
+  "n_boot": 5000,
+  "command": "cd .\nK=runners/kaggle/runs\nSCORING_UNLOCK_TEST=protocol-v2-frozen-analysis-unlocked PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m src.scoring.run_analysis_v2 \\\n  --e1 \"$K/e1-frozen-1/results/e1_*.jsonl\" \\\n  --e2 \"$K/e2-e4-e6-frozen-1/results/e2_*.jsonl\" \\\n  --e4 \"$K/e2-e4-e6-frozen-1/results/e4_*.jsonl\" \\\n  --e6 \"$K/e2-e4-e6-frozen-1/results/e6_*.jsonl\" \\\n  --noise-floor \"$K/e4-noise-1/results/e1_*.jsonl\" \\\n  --fomc \"$K/e6-fomc-1/results/e6_*.jsonl\" \\\n  --fomc-decision run \\\n  --out-dir results/scoring \\\n  --unlock-test-scoring \\\n  --n-perm 500 --n-boot 5000 \\",
+  "raw_manifest": "results/raw/kaggle_v2/manifest.json",
+  "tests_before": "205 passed"
+}

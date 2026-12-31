@@ -1,0 +1,99 @@
+test,detail,estimate,p_value,bh_fdr_q,significant_q05
+qwen3-8b_M1_vs_B6,per-LLM RQ1,-0.3461,0.498596,1.0,False
+qwen3-8b_M2_vs_B6,per-LLM RQ1,-0.3063,0.470147,1.0,False
+qwen3-8b_M2_vs_M1,per-LLM RQ2 component (two-sided),0.0398,0.829021,1.0,False
+qwen3-8b_M2_vs_B8,per-LLM RQ2 component (two-sided),-1.447,0.012213,0.398958,False
+qwen3-8b_M2_vs_B9,per-LLM RQ2 component (two-sided),-0.2415,0.67473,1.0,False
+granite-3.3-8b_M1_vs_B6,per-LLM RQ1,0.2485,0.411718,1.0,False
+granite-3.3-8b_M2_vs_B6,per-LLM RQ1,-0.0872,0.561934,1.0,False
+granite-3.3-8b_M2_vs_M1,per-LLM RQ2 component (two-sided),-0.3358,0.135749,0.816667,False
+granite-3.3-8b_M2_vs_B8,per-LLM RQ2 component (two-sided),-1.2279,0.111261,0.763093,False
+granite-3.3-8b_M2_vs_B9,per-LLM RQ2 component (two-sided),-0.0224,0.968567,1.0,False
+phi-4-mini_M1_vs_B6,per-LLM RQ1,-0.3886,0.179764,0.880844,False
+phi-4-mini_M2_vs_B6,per-LLM RQ1,-0.2926,0.216497,0.930553,False
+phi-4-mini_M2_vs_M1,per-LLM RQ2 component (two-sided),0.096,0.326433,1.0,False
+phi-4-mini_M2_vs_B8,per-LLM RQ2 component (two-sided),-1.4333,0.036184,0.545678,False
+phi-4-mini_M2_vs_B9,per-LLM RQ2 component (two-sided),-0.2277,0.6738,1.0,False
+E2_DiD_time_qwen3-8b_M1,E2,0.508,0.7816,1.0,False
+E2_DiD_time_qwen3-8b_M2,E2,0.0683,0.9764,1.0,False
+E2_DiD_time_granite-3.3-8b_M1,E2,0.2048,0.94,1.0,False
+E2_DiD_time_granite-3.3-8b_M2,E2,0.313,0.536,1.0,False
+E2_DiD_time_phi-4-mini_M1,E2,0.1887,0.6552,1.0,False
+E2_DiD_time_phi-4-mini_M2,E2,0.3777,0.256,0.965206,False
+E2_DiD_time_pooled_RQ3,RQ3 primary (F3),0.2768,0.7504,1.0,False
+E3_BSS_qwen3-8b_M1,E3 (25d MBB bootstrap),0.03622,0.194,0.905333,False
+E3_BSS_qwen3-8b_M2,E3 (25d MBB bootstrap),0.04635,0.078,0.692272,False
+E3_BSS_granite-3.3-8b_M1,E3 (25d MBB bootstrap),0.03649,0.15,0.816667,False
+E3_BSS_granite-3.3-8b_M2,E3 (25d MBB bootstrap),0.0422,0.084,0.692272,False
+E3_BSS_phi-4-mini_M1,E3 (25d MBB bootstrap),0.04407,0.0876,0.692272,False
+E3_BSS_phi-4-mini_M2,E3 (25d MBB bootstrap),0.04142,0.0828,0.692272,False
+E3_BSS_Pooled_M1,RQ4 primary (25d MBB bootstrap),0.04138,0.1168,0.763093,False
+E3_BSS_Pooled_M2,RQ4 primary (25d MBB bootstrap),0.04458,0.0728,0.692272,False
+E4_PT1_qwen3-8b_M1,E4,33.33,0.985592,1.0,False
+E4_PT2_qwen3-8b_M1,E4,13.89,0.999999,1.0,False
+E4_PT1_qwen3-8b_M2,E4,38.89,0.933751,1.0,False
+E4_PT2_qwen3-8b_M2,E4,22.22,0.999844,1.0,False
+E4_PT1_granite-3.3-8b_M1,E4,30.56,0.994335,1.0,False
+E4_PT2_granite-3.3-8b_M1,E4,33.33,0.985592,1.0,False
+E4_PT1_granite-3.3-8b_M2,E4,30.56,0.994335,1.0,False
+E4_PT2_granite-3.3-8b_M2,E4,47.22,0.69114,1.0,False
+E4_PT1_phi-4-mini_M1,E4,33.33,0.985592,1.0,False
+E4_PT2_phi-4-mini_M1,E4,11.11,1.0,1.0,False
+E4_PT1_phi-4-mini_M2,E4,36.11,0.967377,1.0,False
+E4_PT2_phi-4-mini_M2,E4,22.22,0.999844,1.0,False
+E5_regime_DiD_Pooled_M1,RQ5,1.1229,0.285714,0.999999,False
+E5_regime_DiD_Pooled_M2,RQ5,0.4983,0.236895,0.965206,False
+E6_biweekly_hold_M1_vs_B6,E6,0.0287,0.933593,1.0,False
+E6_monthly_hold_M1_vs_B6,E6,0.0751,0.820935,1.0,False
+E6_valid_only_M1_vs_B6,E6,-0.1578,0.63992,1.0,False
+E6_raw_sum_08_12_to_B6_M1_vs_B6,E6,-0.098,0.76358,1.0,False
+E6_biweekly_hold_M2_vs_B6,E6,-0.148,0.543349,1.0,False
+E6_monthly_hold_M2_vs_B6,E6,-0.048,0.837464,1.0,False
+E6_valid_only_M2_vs_B6,E6,-0.2287,0.353773,1.0,False
+E6_raw_sum_08_12_to_B6_M2_vs_B6,E6,-0.1738,0.475059,1.0,False
+E6_split_half_1_M1_vs_B6,E6,-0.5004,0.275738,0.999999,False
+E6_split_half_2_M1_vs_B6,E6,0.1764,0.712724,1.0,False
+E6_split_half_1_M2_vs_B6,E6,-0.3214,0.409814,1.0,False
+E6_split_half_2_M2_vs_B6,E6,-0.136,0.655118,1.0,False
+E6_LOPO_drop_P1_M1_vs_B6,E6,-0.1686,0.638343,1.0,False
+E6_LOPO_drop_P2_M1_vs_B6,E6,-0.1977,0.528673,1.0,False
+E6_LOPO_drop_P3_M1_vs_B6,E6,-0.0819,0.805099,1.0,False
+E6_LOPO_drop_P4_M1_vs_B6,E6,-0.0552,0.872715,1.0,False
+E6_LOPO_drop_P5_M1_vs_B6,E6,-0.192,0.579024,1.0,False
+E6_LOPO_drop_P6_M1_vs_B6,E6,-0.2002,0.554616,1.0,False
+E6_LOPO_drop_P7_M1_vs_B6,E6,-0.1975,0.553074,1.0,False
+E6_LOPO_drop_P8_M1_vs_B6,E6,-0.2034,0.562664,1.0,False
+E6_LOPO_drop_P1_M2_vs_B6,E6,-0.2541,0.329947,1.0,False
+E6_LOPO_drop_P2_M2_vs_B6,E6,-0.2168,0.356531,1.0,False
+E6_LOPO_drop_P3_M2_vs_B6,E6,-0.2024,0.381229,1.0,False
+E6_LOPO_drop_P4_M2_vs_B6,E6,-0.1632,0.519611,1.0,False
+E6_LOPO_drop_P5_M2_vs_B6,E6,-0.2374,0.362293,1.0,False
+E6_LOPO_drop_P6_M2_vs_B6,E6,-0.2259,0.374928,1.0,False
+E6_LOPO_drop_P7_M2_vs_B6,E6,-0.279,0.256075,0.965206,False
+E6_LOPO_drop_P8_M2_vs_B6,E6,-0.2506,0.337056,1.0,False
+E6_Pooled_M1_vs_B4b,E6,0.0336,0.956327,1.0,False
+E6_Pooled_M2_vs_B4b,E6,-0.0331,0.950874,1.0,False
+E6_Pooled_M1_vs_B5,E6,-1.5236,0.00023,0.01127,True
+E6_Pooled_M2_vs_B5,E6,-1.5902,0.000168,0.01127,True
+E6_Pooled_M1_vs_B6_7,E6,-0.462,0.218395,0.930553,False
+E6_Pooled_M2_vs_B6_7,E6,-0.5287,0.091832,0.692272,False
+E6_Pooled_M1_vs_B8,E6,-1.3027,0.027102,0.531199,False
+E6_Pooled_M2_vs_B8,E6,-1.3694,0.038977,0.545678,False
+E6_Pooled_M1_vs_B9,E6,-0.0972,0.874326,1.0,False
+E6_Pooled_M2_vs_B9,E6,-0.1639,0.761043,1.0,False
+E6_Pooled_M1_vs_B9_smooth,E6,-0.0755,0.741888,1.0,False
+E6_Pooled_M2_vs_B9_smooth,E6,-0.1422,0.395323,1.0,False
+E6_P5_coinbase_aligned_Pooled_M1_vs_B6,E6,0.0438,0.929342,1.0,False
+E6_P5_coinbase_aligned_Pooled_M2_vs_B6,E6,-0.1714,0.594024,1.0,False
+E6_P5_coinbase_aligned_B8_vs_B6,E6,1.8161,0.14504,0.816667,False
+E6_P5_coinbase_aligned_B9_vs_B6,E6,-0.0777,0.855559,1.0,False
+E6_E6_TOP1_granite-3.3-8b_vs_B6,E6,0.5681,0.457274,1.0,False
+E6_E6_TOP1_granite-3.3-8b_vs_continuous_M1_same_cells,E6,-0.1903,0.784514,1.0,False
+E6_E6_TOP1_phi-4-mini_vs_B6,E6,0.8154,0.570414,1.0,False
+E6_E6_TOP1_phi-4-mini_vs_continuous_M1_same_cells,E6,0.6781,0.574888,1.0,False
+E6_E6_TOP1_qwen3-8b_vs_B6,E6,1.8004,0.177096,0.880844,False
+E6_E6_TOP1_qwen3-8b_vs_continuous_M1_same_cells,E6,1.95,0.023629,0.531199,False
+E6_E6_qwen3_4b_M1_vs_B6,E6,-0.0042,0.991905,1.0,False
+E6_E6_qwen3_4b_M1_vs_qwen3_8b_M1_same_cells,E6,0.0313,0.942805,1.0,False
+E6_E6_qwen3_4b_M2_vs_B6,E6,-0.1397,0.730402,1.0,False
+E6_E6_qwen3_4b_M2_vs_qwen3_8b_M2_same_cells,E6,0.1582,0.670421,1.0,False

@@ -1,0 +1,637 @@
+{
+  "lock": {
+    "touches_test_window": true,
+    "unlocked": true,
+    "out_dir": "results/scoring"
+  },
+  "mock_dev": false,
+  "eval_window": [
+    "2025-05-07",
+    "2026-12-14"
+  ],
+  "pre_window": [
+    "2022-07-01",
+    "2023-06-30"
+  ],
+  "n_eval_days": 404,
+  "n_boot": 5000,
+  "n_perm": 500,
+  "primary_f1": {
+    "M1": {
+      "n_days": 404,
+      "pct_diff_vs_b6": -0.162,
+      "se_hac_pct": 0.3341,
+      "dm_stat": -0.4844,
+      "p_two_sided": 0.628332,
+      "p_holm": 0.707546,
+      "ci95_mbb_pct": [
+        -0.853,
+        0.4482
+      ],
+      "ci90_hac_pct": [
+        -0.7128,
+        0.3887
+      ],
+      "p_tost_imputed": 0.0,
+      "p_tost_valid_only": 0.0,
+      "tost_equivalent": true,
+      "ci95_excludes_zero": false,
+      "reject_h0": false,
+      "verdict": "equivalent_within_5pct"
+    },
+    "M2": {
+      "n_days": 404,
+      "pct_diff_vs_b6": -0.2287,
+      "se_hac_pct": 0.246,
+      "dm_stat": -0.9284,
+      "p_two_sided": 0.353773,
+      "p_holm": 0.707546,
+      "ci95_mbb_pct": [
+        -0.7547,
+        0.1894
+      ],
+      "ci90_hac_pct": [
+        -0.6343,
+        0.1769
+      ],
+      "p_tost_imputed": 0.0,
+      "p_tost_valid_only": 0.0,
+      "tost_equivalent": true,
+      "ci95_excludes_zero": false,
+      "reject_h0": false,
+      "verdict": "equivalent_within_5pct"
+    }
+  },
+  "primary_f2": {
+    "n_days": 404,
+    "p_iut": 0.380521,
+    "m2_strictly_dominates_all": false,
+    "components": {
+      "M1": {
+        "d_bar_pct": -0.0666,
+        "ci95_pct": [
+          -0.3596,
+          0.1578
+        ],
+        "dm_stat": -0.5048,
+        "p_two_sided": 0.613946,
+        "p_one_sided": 0.306973
+      },
+      "B8": {
+        "d_bar_pct": -1.3694,
+        "ci95_pct": [
+          -2.899,
+          -0.2569
+        ],
+        "dm_stat": -2.0712,
+        "p_two_sided": 0.038977,
+        "p_one_sided": 0.019489
+      },
+      "B9": {
+        "d_bar_pct": -0.1639,
+        "ci95_pct": [
+          -1.1217,
+          1.0524
+        ],
+        "dm_stat": -0.3043,
+        "p_two_sided": 0.761043,
+        "p_one_sided": 0.380521
+      }
+    }
+  },
+  "sensitivity_f1": {
+    "M1": {
+      "n_days": 404,
+      "pct_diff_vs_b6": -0.098,
+      "se_hac_pct": 0.3252,
+      "dm_stat": -0.301,
+      "p_two_sided": 0.76358,
+      "p_holm": 0.950118,
+      "ci95_mbb_pct": [
+        -0.7818,
+        0.4816
+      ],
+      "ci90_hac_pct": [
+        -0.6341,
+        0.4381
+      ],
+      "p_tost_imputed": 0.0,
+      "p_tost_valid_only": 0.0,
+      "tost_equivalent": true,
+      "ci95_excludes_zero": false,
+      "reject_h0": false,
+      "verdict": "equivalent_within_5pct"
+    },
+    "M2": {
+      "n_days": 404,
+      "pct_diff_vs_b6": -0.1738,
+      "se_hac_pct": 0.2427,
+      "dm_stat": -0.7149,
+      "p_two_sided": 0.475059,
+      "p_holm": 0.950118,
+      "ci95_mbb_pct": [
+        -0.6912,
+        0.2402
+      ],
+      "ci90_hac_pct": [
+        -0.5739,
+        0.2264
+      ],
+      "p_tost_imputed": 0.0,
+      "p_tost_valid_only": 0.0,
+      "tost_equivalent": true,
+      "ci95_excludes_zero": false,
+      "reject_h0": false,
+      "verdict": "equivalent_within_5pct"
+    }
+  },
+  "sensitivity_f2": {
+    "n_days": 404,
+    "p_iut": 0.419834,
+    "m2_strictly_dominates_all": false,
+    "components": {
+      "M1": {
+        "d_bar_pct": -0.0758,
+        "ci95_pct": [
+          -0.3449,
+          0.1524
+        ],
+        "dm_stat": -0.594,
+        "p_two_sided": 0.552827,
+        "p_one_sided": 0.276414
+      },
+      "B8": {
+        "d_bar_pct": -1.3145,
+        "ci95_pct": [
+          -2.8441,
+          -0.1896
+        ],
+        "dm_stat": -1.9837,
+        "p_two_sided": 0.04797,
+        "p_one_sided": 0.023985
+      },
+      "B9": {
+        "d_bar_pct": -0.1089,
+        "ci95_pct": [
+          -1.0674,
+          1.1068
+        ],
+        "dm_stat": -0.2024,
+        "p_two_sided": 0.839668,
+        "p_one_sided": 0.419834
+      }
+    }
+  },
+  "sensitivity_verified": {
+    "F1_M1": {
+      "primary_verdict": "equivalent_within_5pct",
+      "sensitivity_verdict": "equivalent_within_5pct",
+      "primary_pct_diff_vs_b6": -0.162,
+      "sensitivity_pct_diff_vs_b6": -0.098,
+      "abs_shift_pp": 0.064,
+      "verified": true
+    },
+    "F1_M2": {
+      "primary_verdict": "equivalent_within_5pct",
+      "sensitivity_verdict": "equivalent_within_5pct",
+      "primary_pct_diff_vs_b6": -0.2287,
+      "sensitivity_pct_diff_vs_b6": -0.1738,
+      "abs_shift_pp": 0.0549,
+      "verified": true
+    },
+    "F2": {
+      "primary_reject": false,
+      "sensitivity_reject": false,
+      "abs_shift_M1_pp": 0.064,
+      "abs_shift_M2_pp": 0.0549,
+      "verified": true
+    }
+  },
+  "coinbase_p5_check": {
+    "computed": true,
+    "cache_path": "results/scoring/coinbase_p5_targets.parquet",
+    "n_eval_days": 404,
+    "corr_p5_yahoo_vs_coinbase": 0.999848,
+    "mean_abs_diff_bps": 2.36,
+    "max_abs_diff_pct": 0.19,
+    "n_days_gt_3pct": 0
+  },
+  "tables": [
+    "F3_secondary_family.csv",
+    "T1_design_summary.csv",
+    "T2_baseline_validation.csv",
+    "T3_main_accuracy.csv",
+    "T4_dm_iut_mcs.csv",
+    "T5_leakage_did.csv",
+    "T6_calibration_weights_grounding.csv",
+    "T7_stability_stress.csv",
+    "T8_regimes_economic.csv",
+    "T9_robustness.csv",
+    "noise_floor_temp0_reorder.csv",
+    "sensitivity_verified.json"
+  ],
+  "figures": [
+    "F1_architecture.pdf",
+    "F2_forest_vs_b6.pdf",
+    "F3_leakage_bars.pdf",
+    "F4_weight_evolution_and_reliability.pdf",
+    "F5_stress_responses.pdf",
+    "F6_regimes_and_overlays.pdf"
+  ],
+  "blinded_audit": {
+    "n_items": 60,
+    "per_stratum": {
+      "granite-3.3-8b|M1": 10,
+      "granite-3.3-8b|M2": 10,
+      "phi-4-mini|M1": 10,
+      "phi-4-mini|M2": 10,
+      "qwen3-8b|M1": 10,
+      "qwen3-8b|M2": 10
+    },
+    "blinded_dir": "results/scoring/audit_blinded",
+    "key_dir": "results/scoring/audit_key",
+    "disclosure": "non-independent dual-AI audit"
+  },
+  "zero_cost_mc": {
+    "n_perm": 500,
+    "seed_labels": {
+      "P_SHUF": "placebo_shuf|model|sys|pid|rep",
+      "P_DIR": "placebo_dir|pid|week|rep (week = decision_date)",
+      "master_seed": "20261230",
+      "P_SHUF_example": "placebo_shuf|granite-3.3-8b|M1|P1|0",
+      "P_DIR_example": "placebo_dir|P1|2025-05-07|0"
+    },
+    "P_SHUF_groups": [
+      "granite-3.3-8b|M1",
+      "granite-3.3-8b|M2",
+      "phi-4-mini|M1",
+      "phi-4-mini|M2",
+      "qwen3-8b|M1",
+      "qwen3-8b|M2"
+    ],
+    "P_SHUF_norm_mean": 0.65409,
+    "P_SHUF_norm_ci95": [
+      0.65278,
+      0.6554
+    ],
+    "P_DIR_norm_mean": 0.65524,
+    "P_DIR_norm_ci95": [
+      0.65275,
+      0.65783
+    ]
+  },
+  "f3_tests": 98,
+  "noise_floor_temp0_reorder": {
+    "n_repeat_records": 216,
+    "n_matched": 216,
+    "n_unmatched": 0,
+    "expected_calls": 216,
+    "l1_definition": "sum_k |w_repeat - w_E1| (plain L1 per D-045; halved 0.5*sum|dw| co-reported)",
+    "per_model": {
+      "qwen3-8b": {
+        "n": 72,
+        "median_l1": 0.0,
+        "mean_l1": 0.1666,
+        "share_l1_lt_010_pct": 70.83,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.0833,
+        "share_l1_lt_010_pct_halved": 70.83
+      },
+      "granite-3.3-8b": {
+        "n": 72,
+        "median_l1": 0.3561,
+        "mean_l1": 0.3867,
+        "share_l1_lt_010_pct": 23.61,
+        "median_l1_halved": 0.178,
+        "mean_l1_halved": 0.1933,
+        "share_l1_lt_010_pct_halved": 27.78
+      },
+      "phi-4-mini": {
+        "n": 72,
+        "median_l1": 0.0,
+        "mean_l1": 0.0647,
+        "share_l1_lt_010_pct": 83.33,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.0324,
+        "share_l1_lt_010_pct_halved": 86.11
+      }
+    },
+    "per_model_system": {
+      "qwen3-8b|M1": {
+        "n": 36,
+        "median_l1": 0.0,
+        "mean_l1": 0.1226,
+        "share_l1_lt_010_pct": 80.56,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.0613,
+        "share_l1_lt_010_pct_halved": 80.56
+      },
+      "qwen3-8b|M2": {
+        "n": 36,
+        "median_l1": 0.0,
+        "mean_l1": 0.2106,
+        "share_l1_lt_010_pct": 61.11,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.1053,
+        "share_l1_lt_010_pct_halved": 61.11
+      },
+      "granite-3.3-8b|M1": {
+        "n": 36,
+        "median_l1": 0.3421,
+        "mean_l1": 0.3762,
+        "share_l1_lt_010_pct": 36.11,
+        "median_l1_halved": 0.171,
+        "mean_l1_halved": 0.1881,
+        "share_l1_lt_010_pct_halved": 38.89
+      },
+      "granite-3.3-8b|M2": {
+        "n": 36,
+        "median_l1": 0.3651,
+        "mean_l1": 0.3971,
+        "share_l1_lt_010_pct": 11.11,
+        "median_l1_halved": 0.1825,
+        "mean_l1_halved": 0.1986,
+        "share_l1_lt_010_pct_halved": 16.67
+      },
+      "phi-4-mini|M1": {
+        "n": 36,
+        "median_l1": 0.0,
+        "mean_l1": 0.048,
+        "share_l1_lt_010_pct": 88.89,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.024,
+        "share_l1_lt_010_pct_halved": 91.67
+      },
+      "phi-4-mini|M2": {
+        "n": 36,
+        "median_l1": 0.0,
+        "mean_l1": 0.0815,
+        "share_l1_lt_010_pct": 77.78,
+        "median_l1_halved": 0.0,
+        "mean_l1_halved": 0.0407,
+        "share_l1_lt_010_pct_halved": 80.56
+      }
+    },
+    "overall": {
+      "n": 216,
+      "median_l1": 0.0,
+      "mean_l1": 0.206,
+      "share_l1_lt_010_pct": 59.26,
+      "median_l1_halved": 0.0,
+      "mean_l1_halved": 0.103,
+      "share_l1_lt_010_pct_halved": 61.57
+    },
+    "note": "Secondary diagnostic; noise floor for interpreting PT1-PT4 (especially PT3). No effect on primary results."
+  },
+  "input_validation": {
+    "validated": true,
+    "counts": {
+      "e1": 4080,
+      "e2": 2106,
+      "e4": 1296,
+      "e6": 624,
+      "noise_floor": 216,
+      "fomc": 192
+    },
+    "platform_by_model": {
+      "granite-3.3-8b": "kaggle_t4x2",
+      "phi-4-mini": "kaggle_t4x2",
+      "qwen3-4b": "kaggle_t4x2",
+      "qwen3-8b": "kaggle_t4x2"
+    }
+  },
+  "fomc_exploratory": [
+    {
+      "check": "E6_FOMC_exploratory_qwen3-8b_M1_vs_E1",
+      "diff_pct": -1.7017,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "qwen3-8b",
+      "fomc_system": "M1",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.77917,
+      "fomc_e1_loss_norm": 0.79619,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.6163,
+      "fomc_mean_l1": 0.6381,
+      "fomc_share_l1_lt_010_pct": 6.25,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.0,
+      "noise_floor_mean_l1": 0.1226,
+      "noise_floor_share_l1_lt_010_pct": 80.56,
+      "fomc_median_l1_halved": 0.3082,
+      "fomc_mean_l1_halved": 0.3191,
+      "noise_floor_median_l1_halved": 0.0,
+      "noise_floor_mean_l1_halved": 0.0613
+    },
+    {
+      "check": "E6_FOMC_exploratory_granite-3.3-8b_M1_vs_E1",
+      "diff_pct": -1.817,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "granite-3.3-8b",
+      "fomc_system": "M1",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.77272,
+      "fomc_e1_loss_norm": 0.79089,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.5929,
+      "fomc_mean_l1": 0.607,
+      "fomc_share_l1_lt_010_pct": 3.12,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.3421,
+      "noise_floor_mean_l1": 0.3762,
+      "noise_floor_share_l1_lt_010_pct": 36.11,
+      "fomc_median_l1_halved": 0.2964,
+      "fomc_mean_l1_halved": 0.3035,
+      "noise_floor_median_l1_halved": 0.171,
+      "noise_floor_mean_l1_halved": 0.1881
+    },
+    {
+      "check": "E6_FOMC_exploratory_phi-4-mini_M1_vs_E1",
+      "diff_pct": 1.3093,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "phi-4-mini",
+      "fomc_system": "M1",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.77156,
+      "fomc_e1_loss_norm": 0.75847,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.3818,
+      "fomc_mean_l1": 0.4772,
+      "fomc_share_l1_lt_010_pct": 3.12,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.0,
+      "noise_floor_mean_l1": 0.048,
+      "noise_floor_share_l1_lt_010_pct": 88.89,
+      "fomc_median_l1_halved": 0.1909,
+      "fomc_mean_l1_halved": 0.2386,
+      "noise_floor_median_l1_halved": 0.0,
+      "noise_floor_mean_l1_halved": 0.024
+    },
+    {
+      "check": "E6_FOMC_exploratory_Pooled_M1_vs_E1",
+      "diff_pct": -0.7365,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "Pooled",
+      "fomc_system": "M1",
+      "fomc_n_cells": 96,
+      "fomc_n_cell_days": 438,
+      "fomc_loss_norm": 0.77448,
+      "fomc_e1_loss_norm": 0.78185,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.5,
+      "fomc_mean_l1": 0.5741,
+      "fomc_share_l1_lt_010_pct": 4.17,
+      "noise_floor_n": 108,
+      "noise_floor_median_l1": 0.0,
+      "noise_floor_mean_l1": 0.1823,
+      "noise_floor_share_l1_lt_010_pct": 68.52,
+      "fomc_median_l1_halved": 0.25,
+      "fomc_mean_l1_halved": 0.2871,
+      "noise_floor_median_l1_halved": 0.0,
+      "noise_floor_mean_l1_halved": 0.0911
+    },
+    {
+      "check": "E6_FOMC_exploratory_qwen3-8b_M2_vs_E1",
+      "diff_pct": 0.0438,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "qwen3-8b",
+      "fomc_system": "M2",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.77401,
+      "fomc_e1_loss_norm": 0.77357,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.6,
+      "fomc_mean_l1": 0.6276,
+      "fomc_share_l1_lt_010_pct": 3.12,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.0,
+      "noise_floor_mean_l1": 0.2106,
+      "noise_floor_share_l1_lt_010_pct": 61.11,
+      "fomc_median_l1_halved": 0.3,
+      "fomc_mean_l1_halved": 0.3138,
+      "noise_floor_median_l1_halved": 0.0,
+      "noise_floor_mean_l1_halved": 0.1053
+    },
+    {
+      "check": "E6_FOMC_exploratory_granite-3.3-8b_M2_vs_E1",
+      "diff_pct": -0.5334,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "granite-3.3-8b",
+      "fomc_system": "M2",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.76835,
+      "fomc_e1_loss_norm": 0.77368,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.5386,
+      "fomc_mean_l1": 0.5678,
+      "fomc_share_l1_lt_010_pct": 3.12,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.3651,
+      "noise_floor_mean_l1": 0.3971,
+      "noise_floor_share_l1_lt_010_pct": 11.11,
+      "fomc_median_l1_halved": 0.2693,
+      "fomc_mean_l1_halved": 0.2839,
+      "noise_floor_median_l1_halved": 0.1825,
+      "noise_floor_mean_l1_halved": 0.1986
+    },
+    {
+      "check": "E6_FOMC_exploratory_phi-4-mini_M2_vs_E1",
+      "diff_pct": 0.1714,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "phi-4-mini",
+      "fomc_system": "M2",
+      "fomc_n_cells": 32,
+      "fomc_n_cell_days": 146,
+      "fomc_loss_norm": 0.76618,
+      "fomc_e1_loss_norm": 0.76447,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.376,
+      "fomc_mean_l1": 0.4101,
+      "fomc_share_l1_lt_010_pct": 0.0,
+      "noise_floor_n": 36,
+      "noise_floor_median_l1": 0.0,
+      "noise_floor_mean_l1": 0.0815,
+      "noise_floor_share_l1_lt_010_pct": 77.78,
+      "fomc_median_l1_halved": 0.188,
+      "fomc_mean_l1_halved": 0.2051,
+      "noise_floor_median_l1_halved": 0.0,
+      "noise_floor_mean_l1_halved": 0.0407
+    },
+    {
+      "check": "E6_FOMC_exploratory_Pooled_M2_vs_E1",
+      "diff_pct": -0.1061,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "bh_fdr_q": null,
+      "verdict_uncorrected": "exploratory_descriptive",
+      "note": "EXPLORATORY; FOMC minus same E1 cells; 1d 95% pinball / dev B6 mean; each cell's own week [t_w, t_w+1) only; negative = FOMC better; L1 = plain sum|dw|; noise floor = temp-0 reorder, same model and system; excluded from F3",
+      "fomc_model": "Pooled",
+      "fomc_system": "M2",
+      "fomc_n_cells": 96,
+      "fomc_n_cell_days": 438,
+      "fomc_loss_norm": 0.76951,
+      "fomc_e1_loss_norm": 0.77057,
+      "fomc_imputed_cells": 0,
+      "fomc_e1_imputed_cells": 0,
+      "fomc_median_l1": 0.5,
+      "fomc_mean_l1": 0.5352,
+      "fomc_share_l1_lt_010_pct": 2.08,
+      "noise_floor_n": 108,
+      "noise_floor_median_l1": 0.0988,
+      "noise_floor_mean_l1": 0.2297,
+      "noise_floor_share_l1_lt_010_pct": 50.0,
+      "fomc_median_l1_halved": 0.25,
+      "fomc_mean_l1_halved": 0.2676,
+      "noise_floor_median_l1_halved": 0.0494,
+      "noise_floor_mean_l1_halved": 0.1149
+    }
+  ]
+}

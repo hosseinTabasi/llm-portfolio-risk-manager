@@ -1,0 +1,149 @@
+# Study configuration — $0 Free Colab T4, FULL POWER-SIZED SCOPE (Hossein's update, 2026-12-30, D-021)
+# Withdraws 'small tier as starting point'. No experiments, portfolios, dates, or S2-S4 designs trimmed for compute.
+status: draft_full_scope_zero_budget_colab
+decided_by: Hossein Tabasi
+checked_date: "2026-12-30"
+master_seed: 20261230
+budget_usd: 0
+paid_apis: false
+openrouter: false
+compute:
+  platform: Google Colab free tier via the official Colab CLI (single account, resumable checkpoint batches of 16-32 cells synced to this computer)
+  runner: official Colab CLI
+  checkpoint_sync: this computer (the machine running the Colab CLI)
+  account: Hossein's own Google Colab account (single account only)
+  gpu: NVIDIA T4
+  gpu_memory_gb: 16
+  compute_capability: "7.5"
+  other_gpu: none
+  deadline: none
+  assumed_gpu_hours_per_day: [2, 3, 4]
+  gpu_hours_per_day_status: assumption
+
+active_design: full_power_sized
+keep_all_12_experiments: true
+trim_for_compute: false
+
+design:
+  M: 3
+  P_e1: 8
+  portfolios_e1: [P1, P2, P3, P4, P5, P6, P7, P8]
+  D_e1: 400
+  schedule_e1: daily
+  e2_subset: { portfolios: [P2, P4, P5, P6], dates: 120, systems: [S1, S2, S3, S4], conditions: 4 }
+  e3_subset: { name: post-cutoff E3 ablation subset (separate evenly spaced 48-date grid from E2's 120 dates), portfolios: [P2, P4, P5, P6], dates: 48, ablations: [AB1, AB2, AB3, AB4, AB5, AB6] }
+  e4_subset: { portfolios: [P4, P5, P6], dates: 24, systems: [S1, S2], extra_runs: 6 }
+  e8_subset: { portfolios: [P4, P5, P6], dates: 24, systems: [S1, S2, S3, S4], perturbations: [PT1, PT2, PT3, PT4] }
+  pilot_subset: { portfolios: [P4, P5, P6], dates: 12, cells_per_model: 36 }
+  e12_variants:
+    - alternative_schedule: { every_n_trading_days: 10, dates: 41, portfolios: [P2, P4, P5, P6], rebalancing: every 10 trading days, new_forecasts: true, also_extract_every_10th_e1_date: true }
+    - extra_model: { repo: Qwen/Qwen3-4B, main_systems: [S1, S2], dates: 120, extra_systems: [S3, S4], extra_dates: 48 }
+    - alternative_horizon: { metric: 10-day 95% VaR pinball loss, reuse: true }
+    - leave_one_portfolio_out: { reuse: true }
+    - post_cutoff_halves: { reuse: true }
+    - valid_only_scoring: { reuse: true }
+    - alternative_reference_baseline: { reference: B5_FHS, reuse: true }
+    - retained_extra: { prompt_variants: 2, system: S1, portfolios: 2, dates: 24 }
+  grounding_audit_n: 80  # provisional Medium tier
+  grounding_audit_status: pending
+  calls_per_cell_expected: { S1: 1, S2: 4, S3: 4, S4: 4 }
+  calls_per_cell_max_incl_repair: { S1: 2, S2: 7, S3: 5, S4: 7 }
+  worst_case_total_calls: 363448
+  prompt_dev_cap_calls: 200
+  repair_rate_assumed: 0.15
+  expected_total_calls: 257571
+
+inference:
+  engine: vllm
+  max_model_len: 8192
+  max_input_tokens: 4000
+  max_new_tokens: 1500
+  dtype: float16
+  thinking: disabled for every model with a thinking mode; pass each model's chat_template_kwargs
+  fallback_model_mistral_7b:
+    thinking_mode: "none; this model has no thinking mode"
+    chat_template_kwargs: {}
+  reasoning_output_check: src/scoring/reasoning_check.py
+  enable_prefix_caching: true
+  prefix_caching_policy: "Fix before the pilot and keep constant through pilot and all full runs; may slightly change outputs"
+  model_execution: one model at a time across all its cells and experiments
+  model_loads_per_session: 1
+  agent_batching: synchronous per round, batches of 24-32 cells
+  cpu_cache_deterministic_tools: true
+  temperature: 0.0
+  seed: 20261230
+  hf_token_required: false
+
+models:
+  - key: qwen3-8b
+    repo: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    chat_template_kwargs: {enable_thinking: false}
+    thinking_mode: disabled
+    t4_route: "Official Qwen/Qwen3-8B-AWQ (4-bit AWQ)"
+    context_len: 40960
+    family: Qwen
+    parameters: 8B
+    license: Apache-2.0
+    gated: false
+    release_date: "2025-04-29"
+    training_cutoff_stated: false
+    conservative_cutoff: "2025-04-29"
+    role: main
+  - key: granite-3.3-8b
+    repo: ibm-granite/granite-3.3-8b-instruct
+    revision: 51dd4bc2ade4059a6bd87649d68aa11e4fb2529b
+    chat_template_kwargs: {thinking: false}
+    thinking_mode: disabled
+    t4_route: "On-the-fly bitsandbytes NF4 (preferred) or verified compressed-tensors INT4"
+    context_len: 131072
+    family: IBM Granite
+    parameters: 8B
+    license: Apache-2.0
+    gated: false
+    release_date: "2025-04-16"
+    training_cutoff_stated: false
+    conservative_cutoff: "2025-04-16"
+    role: main
+  - key: phi-4-mini
+    repo: microsoft/Phi-4-mini-instruct
+    revision: cfbefacb99257ffa30c83adab238a50856ac3083
+    chat_template_kwargs: {}
+    thinking_mode: none; this model has no thinking mode
+    t4_route: "Official checkpoint natively in float16 (~7.6 GB VRAM on 16 GB T4; no 3rd-party quant needed)"
+    context_len: 131072
+    family: Microsoft Phi
+    parameters: 3.8B
+    license: MIT
+    gated: false
+    release_date: "2025-02-26"
+    training_cutoff_stated: true
+    documented_cutoff: "2024-06"
+    conservative_cutoff: "2025-02-26"
+    role: main
+    fallback_if_smoke_test_fails: mistralai/Mistral-7B-Instruct-v0.3
+  - key: qwen3-4b
+    repo: Qwen/Qwen3-4B
+    revision: 1cfa9a7208912126459214e8b04321603b3df60c
+    chat_template_kwargs: {enable_thinking: false}
+    thinking_mode: disabled
+    t4_route: "Official Qwen/Qwen3-4B-AWQ"
+    context_len: 40960
+    family: Qwen
+    parameters: 4B
+    license: Apache-2.0
+    gated: false
+    release_date: "2025-04-29"
+    conservative_cutoff: "2025-04-29"
+    role: E12 smaller size
+
+latest_conservative_cutoff: "2025-04-29"
+post_cutoff_rule: "2025-05-07 to last NYSE trading day with 10 completed forward trading days at Stage 4 download timestamp (~405 daily dates)."
+
+analysis:
+  rq1_comparator: B6_Ens
+  target_effect_pct_of_b6_loss: 5.0
+  equivalence_margin_pct: null
+  regime_volatility_window_days: 20
+  regime_threshold_source: development_window_median
+  regime_threshold_provisional: 0.010174

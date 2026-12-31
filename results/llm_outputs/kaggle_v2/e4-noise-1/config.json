@@ -1,0 +1,29 @@
+{
+  "run_id": "e4-noise-1",
+  "experiments": [
+    "e1"
+  ],
+  "models": [
+    "qwen3-8b",
+    "granite-3.3-8b",
+    "phi-4-mini"
+  ],
+  "shards": 1,
+  "select_shards": null,
+  "settings": {
+    "batch_size": 16,
+    "max_tokens": 512,
+    "min_raw_sum": 0.25,
+    "max_raw_sum": 4.0,
+    "conditions": "",
+    "disable_prefix_caching": false
+  },
+  "backend": "vllm",
+  "platform": "kaggle_t4x2",
+  "bundle_id": "338921d771f765f361e75934a0d354654764edc3f1864758fbc56efee3c2d1c8",
+  "dataset": "agentic-risk-v2-e4-noise-1",
+  "max_hours": 7.5,
+  "grace_seconds": 900,
+  "mock_stop_after_batches": null,
+  "fingerprint": "7d328d3d7bdd9336b2d250e95f451a14fed05641f559767e9650d671434a5786"
+}

@@ -1,0 +1,57 @@
+% !TEX program = pdflatex
+\ifdefined\PaperIdentified
+  \documentclass[sigconf,nonacm]{acmart}
+\else
+  \documentclass[sigconf,anonymous,review,nonacm]{acmart}
+\fi
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\input{preamble}
+
+\title{LLM Agents as Portfolio Risk Managers: Leakage-Controlled Evaluation of Weekly Model Selection and Weighting for Value-at-Risk and Expected Shortfall}
+\ifdefined\PaperIdentified
+  \input{authors}
+\else
+  \author{Anonymous Author(s)}
+\fi
+
+\begin{document}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010178</concept_id>
+<concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010405.10010455.10010460</concept_id>
+<concept_desc>Applied computing~Economics</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[500]{Applied computing~Economics}
+\keywords{Value-at-Risk, Expected Shortfall, forecast combination, large language models, look-ahead leakage, equivalence testing}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

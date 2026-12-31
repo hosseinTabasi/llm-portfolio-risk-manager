@@ -1,0 +1,48 @@
+{
+  "config": {
+    "run_id": "e1-frozen-1",
+    "experiments": [
+      "e1"
+    ],
+    "models": [
+      "qwen3-8b",
+      "granite-3.3-8b",
+      "phi-4-mini"
+    ],
+    "shards": 2,
+    "select_shards": null,
+    "settings": {
+      "batch_size": 16,
+      "max_tokens": 512,
+      "min_raw_sum": 0.25,
+      "max_raw_sum": 4.0,
+      "conditions": "",
+      "disable_prefix_caching": false
+    },
+    "backend": "vllm",
+    "platform": "kaggle_t4x2",
+    "bundle_id": "b5ed0b578fb230ad9d500e557d4691716df91a19c5d3b5bf126e6e841e0661c6",
+    "dataset": "agentic-risk-v2-bundle",
+    "max_hours": 7.5,
+    "grace_seconds": 900,
+    "mock_stop_after_batches": null,
+    "fingerprint": "f9ae27c2de39ca7076cf8f630adeba354b217a4098309b975537c3e84b484a2f"
+  },
+  "active": null,
+  "sessions": [
+    {
+      "session": 1,
+      "kernel": "hosseintabasi/ar-v2-e1-frozen-1-c99bfa26-s1",
+      "status": "completed",
+      "remote_status": "COMPLETE",
+      "completed": 4080,
+      "new_records": 4080
+    }
+  ],
+  "checkpoint": "accepted/001",
+  "checkpoint_session": 1,
+  "datasets": {
+    "hosseintabasi/agentic-risk-v2-bundle": 1
+  },
+  "status": "completed"
+}

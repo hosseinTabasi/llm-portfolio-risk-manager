@@ -1,0 +1,24 @@
+{
+  "BTC-USD": {
+    "n_dev_days": 608,
+    "corr_same_day": 0.995186,
+    "corr_cb_shift_minus1d": 0.199378,
+    "corr_cb_shift_plus1d": 0.073356,
+    "corr_5d": 0.99899,
+    "mean_abs_diff_bps": 25.25,
+    "max_abs_diff_pct": 4.14,
+    "n_days_gt_3pct": 4,
+    "nyse_return_window_aligned": true
+  },
+  "ETH-USD": {
+    "n_dev_days": 608,
+    "corr_same_day": 0.996001,
+    "corr_cb_shift_minus1d": 0.239324,
+    "corr_cb_shift_plus1d": 0.133398,
+    "corr_5d": 0.999157,
+    "mean_abs_diff_bps": 33.85,
+    "max_abs_diff_pct": 4.4,
+    "n_days_gt_3pct": 5,
+    "nyse_return_window_aligned": true
+  }
+}

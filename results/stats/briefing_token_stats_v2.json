@@ -1,0 +1,9 @@
+{
+  "tokenizer": "approx_chars_div_3.7",
+  "system_prompt_tokens": 248,
+  "pilot_m1_mean_tokens": 735.6,
+  "pilot_m1_max_tokens": 741,
+  "e1_m1_mean_tokens": 734.5,
+  "e1_m1_max_tokens": 741,
+  "estimated_m2_extra_tokens": 175
+}

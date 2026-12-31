@@ -1,0 +1,33 @@
+% Shared preamble. The build script selects the generated-results directory.
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{microtype}
+\emergencystretch=2em
+\IfFileExists{paper-generated/results.tex}{}{\PackageError{paper}{No generated results directory}{Run paper/build.py}}
+\input{paper-generated/results.tex}
+\input{paper-generated/figures.tex}
+
+\newcommand{\PendingText}[1]{\par\noindent\textit{[Pending: #1]}\par}
+\newcommand{\PaperFig}[5]{% #1 file, #2 env, #3 caption, #4 label, #5 graphics width
+\begin{#2}[t]
+\centering
+\ifPaperFigures
+  \includegraphics[width=#5]{paper-generated/figures/#1.pdf}%
+\else
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2em}Pending figure.\vspace{1.2em}}}%
+\fi
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}#3}
+\label{#4}
+\end{#2}}
+
+\usepackage{eso-pic}
+\usepackage{transparent}
+\ifPaperMock
+\AddToShipoutPictureFG{%
+  \AtPageCenter{\makebox(0,0){\transparent{0.15}\rotatebox{45}{\textcolor{red}{\fontsize{70}{70}\selectfont MOCK RESULTS}}}}%
+}
+\fi

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "LLM Agents as Portfolio Risk Managers: Leakage-Controlled Evaluation of Weekly Model Selection and Weighting for Value-at-Risk and Expected Shortfall"
+type: software
+authors:
+  - family-names: Tabasi
+    given-names: Hossein
+    orcid: "https://orcid.org/0009-0007-1923-1166"
+    affiliation: "Yogananda School of AI, Computers and Data Science, Shoolini University"
+    email: husseintabasi8@gmail.com
+license: MIT
+repository-code: "https://github.com/hosseinTabasi/llm-portfolio-risk-manager"
+keywords:
+  - large language models
+  - Value-at-Risk
+  - Expected Shortfall
+  - forecast combination
+  - leakage

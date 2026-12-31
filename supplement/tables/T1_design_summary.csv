@@ -1,0 +1,7 @@
+component,detail
+Portfolios,P1-P8
+Windows,Dev=2020-01-02..2022-05-31; Pre(E2)=2022-07-01..2023-06-30; Eval=2025-05-07..2026-12-14 (404d)
+Candidates (K=9),"B1, B2a, B2b, B3, B4a, B4b, B5, B_HAR, B7_QR"
+Comparators,"B6, B6_7, B8, B9 (5.0,0.0), B9_smooth (1.0,0.02), P_SHUF, P_DIR, ORACLE_WK, ORACLE_STATIC"
+LLMs,"qwen3-8b, granite-3.3-8b, phi-4-mini, qwen3-4b (E6)"
+Run mode,TEST (unlocked)

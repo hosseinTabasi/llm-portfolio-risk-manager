@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Confirmatory tests. Differences are normalized percentages with 95\% intervals. F1 $p$-values are Holm-adjusted; F2 component tests are one-sided. Equivalence requires TOST at $\pm5\%$ on both imputed and valid-only series. MCS lists membership at 90\%/75\%. For F2 comparator rows, membership refers to the comparator.}
+\label{tab:confirmatory}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+\textbf{Test} & \textbf{Difference [95\% CI]} & \textbf{Raw $p$} & \textbf{Test $p$} & \textbf{TOST $p$} & \textbf{TOST} & \textbf{Verdict} & \textbf{MCS} \\
+\midrule
+F1: Pooled M1 vs. B6 & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|mean_diff_pct} [\Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|ci95_low_pct}, \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|ci95_high_pct}] & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|raw_p} & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|adj_p} & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|tost_p} & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|tost_pass} & \Res{T4|F1_Holm_m2/Pooled_M1_vs_B6|verdict} & \Res{T4|MCS/MCS_Pooled_M1|mcs_90}/\Res{T4|MCS/MCS_Pooled_M1|mcs_75} \\
+F1: Pooled M2 vs. B6 & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|mean_diff_pct} [\Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|ci95_low_pct}, \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|ci95_high_pct}] & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|raw_p} & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|adj_p} & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|tost_p} & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|tost_pass} & \Res{T4|F1_Holm_m2/Pooled_M2_vs_B6|verdict} & \Res{T4|MCS/MCS_Pooled_M2|mcs_90}/\Res{T4|MCS/MCS_Pooled_M2|mcs_75} \\
+F2: Pooled M2 vs. M1 & \Res{T4|F2_component/Pooled_M2_vs_M1|mean_diff_pct} [\Res{T4|F2_component/Pooled_M2_vs_M1|ci95_low_pct}, \Res{T4|F2_component/Pooled_M2_vs_M1|ci95_high_pct}] & \Res{T4|F2_component/Pooled_M2_vs_M1|raw_p} & \Res{T4|F2_component/Pooled_M2_vs_M1|p_one_sided} & \Res{T4|F2_component/Pooled_M2_vs_M1|tost_p} & \Res{T4|F2_component/Pooled_M2_vs_M1|tost_pass} & \Res{T4|F2_component/Pooled_M2_vs_M1|verdict} & -- \\
+F2: Pooled M2 vs. B8 & \Res{T4|F2_component/Pooled_M2_vs_B8|mean_diff_pct} [\Res{T4|F2_component/Pooled_M2_vs_B8|ci95_low_pct}, \Res{T4|F2_component/Pooled_M2_vs_B8|ci95_high_pct}] & \Res{T4|F2_component/Pooled_M2_vs_B8|raw_p} & \Res{T4|F2_component/Pooled_M2_vs_B8|p_one_sided} & \Res{T4|F2_component/Pooled_M2_vs_B8|tost_p} & \Res{T4|F2_component/Pooled_M2_vs_B8|tost_pass} & \Res{T4|F2_component/Pooled_M2_vs_B8|verdict} & \Res{T4|MCS/MCS_B8|mcs_90}/\Res{T4|MCS/MCS_B8|mcs_75} \\
+F2: Pooled M2 vs. B9 & \Res{T4|F2_component/Pooled_M2_vs_B9|mean_diff_pct} [\Res{T4|F2_component/Pooled_M2_vs_B9|ci95_low_pct}, \Res{T4|F2_component/Pooled_M2_vs_B9|ci95_high_pct}] & \Res{T4|F2_component/Pooled_M2_vs_B9|raw_p} & \Res{T4|F2_component/Pooled_M2_vs_B9|p_one_sided} & \Res{T4|F2_component/Pooled_M2_vs_B9|tost_p} & \Res{T4|F2_component/Pooled_M2_vs_B9|tost_pass} & \Res{T4|F2_component/Pooled_M2_vs_B9|verdict} & \Res{T4|MCS/MCS_B9|mcs_90}/\Res{T4|MCS/MCS_B9|mcs_75} \\
+F2: M2 vs. all three (IUT) & -- & \Res{T4|F2_IUT_m1/Pooled_M2_vs_(M1,B8,B9)_IUT|raw_p} & \Res{T4|F2_IUT_m1/Pooled_M2_vs_(M1,B8,B9)_IUT|adj_p} & \Res{T4|F2_IUT_m1/Pooled_M2_vs_(M1,B8,B9)_IUT|tost_p} & \Res{T4|F2_IUT_m1/Pooled_M2_vs_(M1,B8,B9)_IUT|tost_pass} & \Res{T4|F2_IUT_m1/Pooled_M2_vs_(M1,B8,B9)_IUT|verdict} & -- \\
+MCS: B6 & -- & -- & -- & -- & -- & -- & \Res{T4|MCS/MCS_B6|mcs_90}/\Res{T4|MCS/MCS_B6|mcs_75} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

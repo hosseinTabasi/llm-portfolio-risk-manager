@@ -1,0 +1,51 @@
+{
+  "expected": 4080,
+  "completed": 4080,
+  "remaining": 0,
+  "complete": true,
+  "groups": {
+    "e1/qwen3-8b": {
+      "expected": 1360,
+      "completed": 1360,
+      "remaining": 0
+    },
+    "e1/granite-3.3-8b": {
+      "expected": 1360,
+      "completed": 1360,
+      "remaining": 0
+    },
+    "e1/phi-4-mini": {
+      "expected": 1360,
+      "completed": 1360,
+      "remaining": 0
+    }
+  },
+  "statuses": {
+    "valid_normalized": 1972,
+    "valid": 2103,
+    "imputed": 5
+  },
+  "session": 1,
+  "status": "completed",
+  "remote_status": "COMPLETE",
+  "worker_status": "completed",
+  "error": null,
+  "salvaged": false,
+  "repaired_truncated_files": [],
+  "verified_prompts": 4080,
+  "new_records": 4080,
+  "files": {
+    "e1_granite-3.3-8b.jsonl": {
+      "sha256": "723565c999167aff070fe4ab806a1eceb0184b0109e961649afbbf66baef245d",
+      "records": 1360
+    },
+    "e1_phi-4-mini.jsonl": {
+      "sha256": "e94e177c1e36696ddb30cbe86579aab5f1cb973dab6c5e7160031118cba25c94",
+      "records": 1360
+    },
+    "e1_qwen3-8b.jsonl": {
+      "sha256": "2e4c7e0240baa98993b2c7f999007aaba9f49b84d68320c744ad55ea234e4e1c",
+      "records": 1360
+    }
+  }
+}

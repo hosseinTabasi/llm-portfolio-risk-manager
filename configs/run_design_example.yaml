@@ -1,0 +1,13 @@
+# Parameterized experiment runner config (drop-in for Full, D=160, D=100, or Medium)
+# Usage: PYTHONPATH=. .venv/bin/python src/agents/runner.py --config configs/run_design_example.yaml --output results/forecasts/e1_qwen3.jsonl --model-key qwen3-8b --shard-index 0 --num-shards 4
+run_id: "e1-main-v1"
+experiment: "E1"
+window: "post"
+date_range: ["2025-05-07", "2026-12-15"]
+n_dates: 400            # Set to 400 (Full), 160 (2x/wk), 100 (2x/wk safe), or 48 (Medium)
+methods: ["S1", "S2", "S3", "S4"]
+portfolios: ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]
+conditions: ["named"]   # Set to ["named", "anon"] for E2
+repeats: 1              # Set to 7 for E4 stability
+encoding: "bps"         # Switchable fallback: "pct2"
+concise_rationale: true # Draft decision D-032 (max 60 words, pending approval)

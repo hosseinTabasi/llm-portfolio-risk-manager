@@ -1,0 +1,1556 @@
+{
+  "Conservative_T4_assumed": {
+    "status": "ASSUMED (Conservative_T4_assumed)",
+    "repair_rate": 0.15,
+    "rates": {
+      "qwen3-8b": {
+        "model": "qwen3-8b",
+        "prefill_tps_batched": 1200.0,
+        "decode_tps_batched": 90.0,
+        "prefill_tps_single": 800.0,
+        "decode_tps_single": 22.0,
+        "load_s": 180.0
+      },
+      "granite-3.3-8b": {
+        "model": "granite-3.3-8b",
+        "prefill_tps_batched": 1200.0,
+        "decode_tps_batched": 90.0,
+        "prefill_tps_single": 800.0,
+        "decode_tps_single": 22.0,
+        "load_s": 180.0
+      },
+      "phi-4-mini": {
+        "model": "phi-4-mini",
+        "prefill_tps_batched": 1200.0,
+        "decode_tps_batched": 90.0,
+        "prefill_tps_single": 800.0,
+        "decode_tps_single": 22.0,
+        "load_s": 180.0
+      },
+      "qwen3-4b": {
+        "model": "qwen3-4b",
+        "prefill_tps_batched": 1200.0,
+        "decode_tps_batched": 90.0,
+        "prefill_tps_single": 800.0,
+        "decode_tps_single": 22.0,
+        "load_s": 180.0
+      },
+      "large_fourth_model": {
+        "model": "large_fourth_model",
+        "prefill_tps_batched": 1200.0,
+        "decode_tps_batched": 90.0,
+        "prefill_tps_single": 800.0,
+        "decode_tps_single": 22.0,
+        "load_s": 180.0
+      }
+    },
+    "sources": {
+      "qwen3-8b": "ASSUMED",
+      "granite-3.3-8b": "ASSUMED",
+      "phi-4-mini": "ASSUMED",
+      "qwen3-4b": "ASSUMED",
+      "large_fourth_model": "ASSUMED equal to the average of the three main models (fourth Large-tier model not specified)"
+    },
+    "notes": [],
+    "draft": {
+      "expected": {
+        "total_calls": 257571,
+        "generation_gpu_hours": 573.72,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.39,
+            "single_gpu_hours": 1.22
+          },
+          "Pilot": {
+            "calls": 1615,
+            "batched_gpu_hours": 3.62,
+            "single_gpu_hours": 11.41
+          },
+          "E1_Main": {
+            "calls": 143520,
+            "batched_gpu_hours": 321.71,
+            "single_gpu_hours": 1014.56
+          },
+          "E2_Leakage": {
+            "calls": 65664,
+            "batched_gpu_hours": 145.57,
+            "single_gpu_hours": 459.25
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 30.87,
+            "single_gpu_hours": 97.05
+          },
+          "E4_Stability": {
+            "calls": 7452,
+            "batched_gpu_hours": 15.45,
+            "single_gpu_hours": 48.39
+          },
+          "E8_Stress": {
+            "calls": 12917,
+            "batched_gpu_hours": 28.95,
+            "single_gpu_hours": 91.31
+          },
+          "E12_Robustness": {
+            "calls": 12213,
+            "batched_gpu_hours": 26.94,
+            "single_gpu_hours": 84.9
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.22,
+            "single_gpu_hours": 0.69
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 84401,
+            "batched_gpu_hours": 188.1,
+            "single_gpu_hours": 593.04
+          },
+          "granite-3.3-8b": {
+            "calls": 84321,
+            "batched_gpu_hours": 187.88,
+            "single_gpu_hours": 592.35
+          },
+          "phi-4-mini": {
+            "calls": 84321,
+            "batched_gpu_hours": 187.88,
+            "single_gpu_hours": 592.35
+          },
+          "qwen3-4b": {
+            "calls": 4526,
+            "batched_gpu_hours": 9.87,
+            "single_gpu_hours": 31.04
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 288,
+            "load_hours": 14.4,
+            "batched_gpu_hours": 588.1,
+            "calendar_days": 295,
+            "single_gpu_hours": 1854.1,
+            "single_calendar_days": 928
+          },
+          "3": {
+            "model_loads": 193,
+            "load_hours": 9.65,
+            "batched_gpu_hours": 583.4,
+            "calendar_days": 195,
+            "single_gpu_hours": 1839.0,
+            "single_calendar_days": 614
+          },
+          "4": {
+            "model_loads": 145,
+            "load_hours": 7.25,
+            "batched_gpu_hours": 581.0,
+            "calendar_days": 146,
+            "single_gpu_hours": 1831.5,
+            "single_calendar_days": 458
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 363448,
+        "generation_gpu_hours": 801.3,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.39,
+            "single_gpu_hours": 1.22
+          },
+          "Pilot": {
+            "calls": 2268,
+            "batched_gpu_hours": 5.03,
+            "single_gpu_hours": 15.83
+          },
+          "E1_Main": {
+            "calls": 201600,
+            "batched_gpu_hours": 446.8,
+            "single_gpu_hours": 1407.36
+          },
+          "E2_Leakage": {
+            "calls": 91800,
+            "batched_gpu_hours": 201.86,
+            "single_gpu_hours": 636.01
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 44.51,
+            "single_gpu_hours": 139.81
+          },
+          "E4_Stability": {
+            "calls": 11664,
+            "batched_gpu_hours": 24.08,
+            "single_gpu_hours": 75.45
+          },
+          "E8_Stress": {
+            "calls": 18144,
+            "batched_gpu_hours": 40.21,
+            "single_gpu_hours": 126.66
+          },
+          "E12_Robustness": {
+            "calls": 17532,
+            "batched_gpu_hours": 38.21,
+            "single_gpu_hours": 120.27
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.22,
+            "single_gpu_hours": 0.69
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 118995,
+            "batched_gpu_hours": 262.48,
+            "single_gpu_hours": 826.59
+          },
+          "granite-3.3-8b": {
+            "calls": 118915,
+            "batched_gpu_hours": 262.26,
+            "single_gpu_hours": 825.9
+          },
+          "phi-4-mini": {
+            "calls": 118915,
+            "batched_gpu_hours": 262.26,
+            "single_gpu_hours": 825.9
+          },
+          "qwen3-4b": {
+            "calls": 6624,
+            "batched_gpu_hours": 14.29,
+            "single_gpu_hours": 44.91
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 404,
+            "load_hours": 20.2,
+            "batched_gpu_hours": 821.5,
+            "calendar_days": 411,
+            "single_gpu_hours": 2586.5,
+            "single_calendar_days": 1294
+          },
+          "3": {
+            "model_loads": 269,
+            "load_hours": 13.45,
+            "batched_gpu_hours": 814.7,
+            "calendar_days": 272,
+            "single_gpu_hours": 2565.5,
+            "single_calendar_days": 856
+          },
+          "4": {
+            "model_loads": 202,
+            "load_hours": 10.1,
+            "batched_gpu_hours": 811.4,
+            "calendar_days": 203,
+            "single_gpu_hours": 2555.0,
+            "single_calendar_days": 639
+          }
+        }
+      }
+    },
+    "large": {
+      "expected": {
+        "total_calls": 91354,
+        "generation_gpu_hours": 202.01,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.39,
+            "single_gpu_hours": 1.22
+          },
+          "Pilot": {
+            "calls": 1435,
+            "batched_gpu_hours": 3.22,
+            "single_gpu_hours": 10.15
+          },
+          "E1_Main": {
+            "calls": 34445,
+            "batched_gpu_hours": 77.21,
+            "single_gpu_hours": 243.49
+          },
+          "E2_Leakage": {
+            "calls": 26266,
+            "batched_gpu_hours": 58.23,
+            "single_gpu_hours": 183.7
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 30.87,
+            "single_gpu_hours": 97.05
+          },
+          "E4_Stability": {
+            "calls": 4416,
+            "batched_gpu_hours": 9.15,
+            "single_gpu_hours": 28.68
+          },
+          "E8_Stress": {
+            "calls": 2944,
+            "batched_gpu_hours": 6.1,
+            "single_gpu_hours": 19.12
+          },
+          "E12_Robustness": {
+            "calls": 7618,
+            "batched_gpu_hours": 16.52,
+            "single_gpu_hours": 51.94
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.32,
+            "single_gpu_hours": 1.04
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 22100,
+            "batched_gpu_hours": 49.03,
+            "single_gpu_hours": 154.5
+          },
+          "granite-3.3-8b": {
+            "calls": 21980,
+            "batched_gpu_hours": 48.71,
+            "single_gpu_hours": 153.46
+          },
+          "phi-4-mini": {
+            "calls": 21980,
+            "batched_gpu_hours": 48.71,
+            "single_gpu_hours": 153.46
+          },
+          "large_fourth_model": {
+            "calls": 21980,
+            "batched_gpu_hours": 48.71,
+            "single_gpu_hours": 153.46
+          },
+          "qwen3-4b": {
+            "calls": 3312,
+            "batched_gpu_hours": 6.87,
+            "single_gpu_hours": 21.51
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 104,
+            "load_hours": 5.2,
+            "batched_gpu_hours": 207.2,
+            "calendar_days": 104,
+            "single_gpu_hours": 652.4,
+            "single_calendar_days": 327
+          },
+          "3": {
+            "model_loads": 71,
+            "load_hours": 3.55,
+            "batched_gpu_hours": 205.6,
+            "calendar_days": 69,
+            "single_gpu_hours": 647.2,
+            "single_calendar_days": 216
+          },
+          "4": {
+            "model_loads": 54,
+            "load_hours": 2.7,
+            "batched_gpu_hours": 204.7,
+            "calendar_days": 52,
+            "single_gpu_hours": 644.5,
+            "single_calendar_days": 162
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 130352,
+        "generation_gpu_hours": 285.55,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.39,
+            "single_gpu_hours": 1.22
+          },
+          "Pilot": {
+            "calls": 2016,
+            "batched_gpu_hours": 4.47,
+            "single_gpu_hours": 14.07
+          },
+          "E1_Main": {
+            "calls": 48384,
+            "batched_gpu_hours": 107.23,
+            "single_gpu_hours": 337.77
+          },
+          "E2_Leakage": {
+            "calls": 36720,
+            "batched_gpu_hours": 80.75,
+            "single_gpu_hours": 254.4
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 44.51,
+            "single_gpu_hours": 139.81
+          },
+          "E4_Stability": {
+            "calls": 6912,
+            "batched_gpu_hours": 14.27,
+            "single_gpu_hours": 44.71
+          },
+          "E8_Stress": {
+            "calls": 4608,
+            "batched_gpu_hours": 9.51,
+            "single_gpu_hours": 29.81
+          },
+          "E12_Robustness": {
+            "calls": 11232,
+            "batched_gpu_hours": 24.11,
+            "single_gpu_hours": 75.75
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.32,
+            "single_gpu_hours": 1.04
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 31382,
+            "batched_gpu_hours": 68.96,
+            "single_gpu_hours": 217.04
+          },
+          "granite-3.3-8b": {
+            "calls": 31262,
+            "batched_gpu_hours": 68.63,
+            "single_gpu_hours": 216.0
+          },
+          "phi-4-mini": {
+            "calls": 31262,
+            "batched_gpu_hours": 68.63,
+            "single_gpu_hours": 216.0
+          },
+          "large_fourth_model": {
+            "calls": 31262,
+            "batched_gpu_hours": 68.63,
+            "single_gpu_hours": 216.0
+          },
+          "qwen3-4b": {
+            "calls": 5184,
+            "batched_gpu_hours": 10.7,
+            "single_gpu_hours": 33.53
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 146,
+            "load_hours": 7.3,
+            "batched_gpu_hours": 292.9,
+            "calendar_days": 147,
+            "single_gpu_hours": 921.2,
+            "single_calendar_days": 461
+          },
+          "3": {
+            "model_loads": 96,
+            "load_hours": 4.8,
+            "batched_gpu_hours": 290.4,
+            "calendar_days": 97,
+            "single_gpu_hours": 913.8,
+            "single_calendar_days": 305
+          },
+          "4": {
+            "model_loads": 75,
+            "load_hours": 3.75,
+            "batched_gpu_hours": 289.3,
+            "calendar_days": 73,
+            "single_gpu_hours": 910.0,
+            "single_calendar_days": 228
+          }
+        }
+      }
+    },
+    "prefix_caching_sensitivity": {
+      "0.40": {
+        "draft": {
+          "expected": {
+            "2": 503.0,
+            "3": 498.9,
+            "4": 496.9
+          },
+          "worst_case": {
+            "2": 702.1,
+            "3": 696.3,
+            "4": 693.5
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 177.0,
+            "3": 175.6,
+            "4": 175.0
+          },
+          "worst_case": {
+            "2": 250.2,
+            "3": 248.1,
+            "4": 247.1
+          }
+        }
+      },
+      "0.60": {
+        "draft": {
+          "expected": {
+            "2": 460.4,
+            "3": 456.7,
+            "4": 454.7
+          },
+          "worst_case": {
+            "2": 642.3,
+            "3": 637.1,
+            "4": 634.5
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 162.2,
+            "3": 160.7,
+            "4": 160.1
+          },
+          "worst_case": {
+            "2": 228.8,
+            "3": 226.9,
+            "4": 226.1
+          }
+        }
+      }
+    }
+  },
+  "Mid_T4_assumed": {
+    "status": "ASSUMED (Mid_T4_assumed)",
+    "repair_rate": 0.15,
+    "rates": {
+      "qwen3-8b": {
+        "model": "qwen3-8b",
+        "prefill_tps_batched": 2400.0,
+        "decode_tps_batched": 180.0,
+        "prefill_tps_single": 1500.0,
+        "decode_tps_single": 35.0,
+        "load_s": 120.0
+      },
+      "granite-3.3-8b": {
+        "model": "granite-3.3-8b",
+        "prefill_tps_batched": 2400.0,
+        "decode_tps_batched": 180.0,
+        "prefill_tps_single": 1500.0,
+        "decode_tps_single": 35.0,
+        "load_s": 120.0
+      },
+      "phi-4-mini": {
+        "model": "phi-4-mini",
+        "prefill_tps_batched": 2400.0,
+        "decode_tps_batched": 180.0,
+        "prefill_tps_single": 1500.0,
+        "decode_tps_single": 35.0,
+        "load_s": 120.0
+      },
+      "qwen3-4b": {
+        "model": "qwen3-4b",
+        "prefill_tps_batched": 2400.0,
+        "decode_tps_batched": 180.0,
+        "prefill_tps_single": 1500.0,
+        "decode_tps_single": 35.0,
+        "load_s": 120.0
+      },
+      "large_fourth_model": {
+        "model": "large_fourth_model",
+        "prefill_tps_batched": 2400.0,
+        "decode_tps_batched": 180.0,
+        "prefill_tps_single": 1500.0,
+        "decode_tps_single": 35.0,
+        "load_s": 120.0
+      }
+    },
+    "sources": {
+      "qwen3-8b": "ASSUMED",
+      "granite-3.3-8b": "ASSUMED",
+      "phi-4-mini": "ASSUMED",
+      "qwen3-4b": "ASSUMED",
+      "large_fourth_model": "ASSUMED equal to the average of the three main models (fourth Large-tier model not specified)"
+    },
+    "notes": [],
+    "draft": {
+      "expected": {
+        "total_calls": 257571,
+        "generation_gpu_hours": 286.86,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.19,
+            "single_gpu_hours": 0.75
+          },
+          "Pilot": {
+            "calls": 1615,
+            "batched_gpu_hours": 1.81,
+            "single_gpu_hours": 6.99
+          },
+          "E1_Main": {
+            "calls": 143520,
+            "batched_gpu_hours": 160.86,
+            "single_gpu_hours": 621.1
+          },
+          "E2_Leakage": {
+            "calls": 65664,
+            "batched_gpu_hours": 72.79,
+            "single_gpu_hours": 281.16
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 15.44,
+            "single_gpu_hours": 59.39
+          },
+          "E4_Stability": {
+            "calls": 7452,
+            "batched_gpu_hours": 7.72,
+            "single_gpu_hours": 29.6
+          },
+          "E8_Stress": {
+            "calls": 12917,
+            "batched_gpu_hours": 14.48,
+            "single_gpu_hours": 55.9
+          },
+          "E12_Robustness": {
+            "calls": 12213,
+            "batched_gpu_hours": 13.47,
+            "single_gpu_hours": 51.97
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.11,
+            "single_gpu_hours": 0.42
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 84401,
+            "batched_gpu_hours": 94.05,
+            "single_gpu_hours": 363.04
+          },
+          "granite-3.3-8b": {
+            "calls": 84321,
+            "batched_gpu_hours": 93.94,
+            "single_gpu_hours": 362.61
+          },
+          "phi-4-mini": {
+            "calls": 84321,
+            "batched_gpu_hours": 93.94,
+            "single_gpu_hours": 362.61
+          },
+          "qwen3-4b": {
+            "calls": 4526,
+            "batched_gpu_hours": 4.93,
+            "single_gpu_hours": 19.0
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 145,
+            "load_hours": 4.83,
+            "batched_gpu_hours": 291.7,
+            "calendar_days": 146,
+            "single_gpu_hours": 1125.8,
+            "single_calendar_days": 563
+          },
+          "3": {
+            "model_loads": 98,
+            "load_hours": 3.27,
+            "batched_gpu_hours": 290.1,
+            "calendar_days": 97,
+            "single_gpu_hours": 1119.6,
+            "single_calendar_days": 374
+          },
+          "4": {
+            "model_loads": 74,
+            "load_hours": 2.47,
+            "batched_gpu_hours": 289.3,
+            "calendar_days": 73,
+            "single_gpu_hours": 1116.5,
+            "single_calendar_days": 280
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 363448,
+        "generation_gpu_hours": 400.65,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.19,
+            "single_gpu_hours": 0.75
+          },
+          "Pilot": {
+            "calls": 2268,
+            "batched_gpu_hours": 2.51,
+            "single_gpu_hours": 9.69
+          },
+          "E1_Main": {
+            "calls": 201600,
+            "batched_gpu_hours": 223.4,
+            "single_gpu_hours": 861.44
+          },
+          "E2_Leakage": {
+            "calls": 91800,
+            "batched_gpu_hours": 100.93,
+            "single_gpu_hours": 389.31
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 22.25,
+            "single_gpu_hours": 85.55
+          },
+          "E4_Stability": {
+            "calls": 11664,
+            "batched_gpu_hours": 12.04,
+            "single_gpu_hours": 46.16
+          },
+          "E8_Stress": {
+            "calls": 18144,
+            "batched_gpu_hours": 20.11,
+            "single_gpu_hours": 77.53
+          },
+          "E12_Robustness": {
+            "calls": 17532,
+            "batched_gpu_hours": 19.1,
+            "single_gpu_hours": 73.61
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.11,
+            "single_gpu_hours": 0.42
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 118995,
+            "batched_gpu_hours": 131.24,
+            "single_gpu_hours": 505.94
+          },
+          "granite-3.3-8b": {
+            "calls": 118915,
+            "batched_gpu_hours": 131.13,
+            "single_gpu_hours": 505.52
+          },
+          "phi-4-mini": {
+            "calls": 118915,
+            "batched_gpu_hours": 131.13,
+            "single_gpu_hours": 505.52
+          },
+          "qwen3-4b": {
+            "calls": 6624,
+            "batched_gpu_hours": 7.14,
+            "single_gpu_hours": 27.49
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 202,
+            "load_hours": 6.73,
+            "batched_gpu_hours": 407.4,
+            "calendar_days": 204,
+            "single_gpu_hours": 1570.2,
+            "single_calendar_days": 786
+          },
+          "3": {
+            "model_loads": 135,
+            "load_hours": 4.5,
+            "batched_gpu_hours": 405.1,
+            "calendar_days": 136,
+            "single_gpu_hours": 1561.7,
+            "single_calendar_days": 521
+          },
+          "4": {
+            "model_loads": 101,
+            "load_hours": 3.37,
+            "batched_gpu_hours": 404.0,
+            "calendar_days": 102,
+            "single_gpu_hours": 1557.4,
+            "single_calendar_days": 390
+          }
+        }
+      }
+    },
+    "large": {
+      "expected": {
+        "total_calls": 91354,
+        "generation_gpu_hours": 101.01,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.19,
+            "single_gpu_hours": 0.75
+          },
+          "Pilot": {
+            "calls": 1435,
+            "batched_gpu_hours": 1.61,
+            "single_gpu_hours": 6.21
+          },
+          "E1_Main": {
+            "calls": 34445,
+            "batched_gpu_hours": 38.61,
+            "single_gpu_hours": 149.06
+          },
+          "E2_Leakage": {
+            "calls": 26266,
+            "batched_gpu_hours": 29.11,
+            "single_gpu_hours": 112.46
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 15.44,
+            "single_gpu_hours": 59.39
+          },
+          "E4_Stability": {
+            "calls": 4416,
+            "batched_gpu_hours": 4.58,
+            "single_gpu_hours": 17.54
+          },
+          "E8_Stress": {
+            "calls": 2944,
+            "batched_gpu_hours": 3.05,
+            "single_gpu_hours": 11.69
+          },
+          "E12_Robustness": {
+            "calls": 7618,
+            "batched_gpu_hours": 8.26,
+            "single_gpu_hours": 31.79
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.16,
+            "single_gpu_hours": 0.64
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 22100,
+            "batched_gpu_hours": 24.52,
+            "single_gpu_hours": 94.57
+          },
+          "granite-3.3-8b": {
+            "calls": 21980,
+            "batched_gpu_hours": 24.35,
+            "single_gpu_hours": 93.94
+          },
+          "phi-4-mini": {
+            "calls": 21980,
+            "batched_gpu_hours": 24.35,
+            "single_gpu_hours": 93.94
+          },
+          "large_fourth_model": {
+            "calls": 21980,
+            "batched_gpu_hours": 24.35,
+            "single_gpu_hours": 93.94
+          },
+          "qwen3-4b": {
+            "calls": 3312,
+            "batched_gpu_hours": 3.43,
+            "single_gpu_hours": 13.16
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 54,
+            "load_hours": 1.8,
+            "batched_gpu_hours": 102.8,
+            "calendar_days": 52,
+            "single_gpu_hours": 396.1,
+            "single_calendar_days": 199
+          },
+          "3": {
+            "model_loads": 38,
+            "load_hours": 1.27,
+            "batched_gpu_hours": 102.3,
+            "calendar_days": 35,
+            "single_gpu_hours": 394.0,
+            "single_calendar_days": 132
+          },
+          "4": {
+            "model_loads": 29,
+            "load_hours": 0.97,
+            "batched_gpu_hours": 102.0,
+            "calendar_days": 26,
+            "single_gpu_hours": 392.9,
+            "single_calendar_days": 99
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 130352,
+        "generation_gpu_hours": 142.78,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.19,
+            "single_gpu_hours": 0.75
+          },
+          "Pilot": {
+            "calls": 2016,
+            "batched_gpu_hours": 2.23,
+            "single_gpu_hours": 8.61
+          },
+          "E1_Main": {
+            "calls": 48384,
+            "batched_gpu_hours": 53.62,
+            "single_gpu_hours": 206.75
+          },
+          "E2_Leakage": {
+            "calls": 36720,
+            "batched_gpu_hours": 40.37,
+            "single_gpu_hours": 155.72
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 22.25,
+            "single_gpu_hours": 85.55
+          },
+          "E4_Stability": {
+            "calls": 6912,
+            "batched_gpu_hours": 7.14,
+            "single_gpu_hours": 27.35
+          },
+          "E8_Stress": {
+            "calls": 4608,
+            "batched_gpu_hours": 4.76,
+            "single_gpu_hours": 18.23
+          },
+          "E12_Robustness": {
+            "calls": 11232,
+            "batched_gpu_hours": 12.05,
+            "single_gpu_hours": 46.36
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.16,
+            "single_gpu_hours": 0.64
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 31382,
+            "batched_gpu_hours": 34.48,
+            "single_gpu_hours": 132.84
+          },
+          "granite-3.3-8b": {
+            "calls": 31262,
+            "batched_gpu_hours": 34.32,
+            "single_gpu_hours": 132.2
+          },
+          "phi-4-mini": {
+            "calls": 31262,
+            "batched_gpu_hours": 34.32,
+            "single_gpu_hours": 132.2
+          },
+          "large_fourth_model": {
+            "calls": 31262,
+            "batched_gpu_hours": 34.32,
+            "single_gpu_hours": 132.2
+          },
+          "qwen3-4b": {
+            "calls": 5184,
+            "batched_gpu_hours": 5.35,
+            "single_gpu_hours": 20.51
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 75,
+            "load_hours": 2.5,
+            "batched_gpu_hours": 145.3,
+            "calendar_days": 73,
+            "single_gpu_hours": 559.3,
+            "single_calendar_days": 280
+          },
+          "3": {
+            "model_loads": 50,
+            "load_hours": 1.67,
+            "batched_gpu_hours": 144.4,
+            "calendar_days": 49,
+            "single_gpu_hours": 556.2,
+            "single_calendar_days": 186
+          },
+          "4": {
+            "model_loads": 38,
+            "load_hours": 1.27,
+            "batched_gpu_hours": 144.0,
+            "calendar_days": 37,
+            "single_gpu_hours": 554.7,
+            "single_calendar_days": 139
+          }
+        }
+      }
+    },
+    "prefix_caching_sensitivity": {
+      "0.40": {
+        "draft": {
+          "expected": {
+            "2": 249.5,
+            "3": 248.1,
+            "4": 247.5
+          },
+          "worst_case": {
+            "2": 348.2,
+            "3": 346.3,
+            "4": 345.4
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 87.9,
+            "3": 87.3,
+            "4": 87.2
+          },
+          "worst_case": {
+            "2": 124.1,
+            "3": 123.4,
+            "4": 123.1
+          }
+        }
+      },
+      "0.60": {
+        "draft": {
+          "expected": {
+            "2": 228.3,
+            "3": 227.1,
+            "4": 226.5
+          },
+          "worst_case": {
+            "2": 318.6,
+            "3": 316.8,
+            "4": 315.9
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 80.4,
+            "3": 80.0,
+            "4": 79.7
+          },
+          "worst_case": {
+            "2": 113.5,
+            "3": 112.8,
+            "4": 112.6
+          }
+        }
+      }
+    }
+  },
+  "Optimistic_T4_assumed": {
+    "status": "ASSUMED (Optimistic_T4_assumed)",
+    "repair_rate": 0.15,
+    "rates": {
+      "qwen3-8b": {
+        "model": "qwen3-8b",
+        "prefill_tps_batched": 4000.0,
+        "decode_tps_batched": 300.0,
+        "prefill_tps_single": 2200.0,
+        "decode_tps_single": 50.0,
+        "load_s": 90.0
+      },
+      "granite-3.3-8b": {
+        "model": "granite-3.3-8b",
+        "prefill_tps_batched": 4000.0,
+        "decode_tps_batched": 300.0,
+        "prefill_tps_single": 2200.0,
+        "decode_tps_single": 50.0,
+        "load_s": 90.0
+      },
+      "phi-4-mini": {
+        "model": "phi-4-mini",
+        "prefill_tps_batched": 4000.0,
+        "decode_tps_batched": 300.0,
+        "prefill_tps_single": 2200.0,
+        "decode_tps_single": 50.0,
+        "load_s": 90.0
+      },
+      "qwen3-4b": {
+        "model": "qwen3-4b",
+        "prefill_tps_batched": 4000.0,
+        "decode_tps_batched": 300.0,
+        "prefill_tps_single": 2200.0,
+        "decode_tps_single": 50.0,
+        "load_s": 90.0
+      },
+      "large_fourth_model": {
+        "model": "large_fourth_model",
+        "prefill_tps_batched": 4000.0,
+        "decode_tps_batched": 300.0,
+        "prefill_tps_single": 2200.0,
+        "decode_tps_single": 50.0,
+        "load_s": 90.0
+      }
+    },
+    "sources": {
+      "qwen3-8b": "ASSUMED",
+      "granite-3.3-8b": "ASSUMED",
+      "phi-4-mini": "ASSUMED",
+      "qwen3-4b": "ASSUMED",
+      "large_fourth_model": "ASSUMED equal to the average of the three main models (fourth Large-tier model not specified)"
+    },
+    "notes": [],
+    "draft": {
+      "expected": {
+        "total_calls": 257571,
+        "generation_gpu_hours": 172.12,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.12,
+            "single_gpu_hours": 0.52
+          },
+          "Pilot": {
+            "calls": 1615,
+            "batched_gpu_hours": 1.09,
+            "single_gpu_hours": 4.87
+          },
+          "E1_Main": {
+            "calls": 143520,
+            "batched_gpu_hours": 96.51,
+            "single_gpu_hours": 433.07
+          },
+          "E2_Leakage": {
+            "calls": 65664,
+            "batched_gpu_hours": 43.67,
+            "single_gpu_hours": 196.04
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 9.26,
+            "single_gpu_hours": 41.41
+          },
+          "E4_Stability": {
+            "calls": 7452,
+            "batched_gpu_hours": 4.63,
+            "single_gpu_hours": 20.64
+          },
+          "E8_Stress": {
+            "calls": 12917,
+            "batched_gpu_hours": 8.69,
+            "single_gpu_hours": 38.98
+          },
+          "E12_Robustness": {
+            "calls": 12213,
+            "batched_gpu_hours": 8.08,
+            "single_gpu_hours": 36.24
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.06,
+            "single_gpu_hours": 0.3
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 84401,
+            "batched_gpu_hours": 56.43,
+            "single_gpu_hours": 253.14
+          },
+          "granite-3.3-8b": {
+            "calls": 84321,
+            "batched_gpu_hours": 56.36,
+            "single_gpu_hours": 252.84
+          },
+          "phi-4-mini": {
+            "calls": 84321,
+            "batched_gpu_hours": 56.36,
+            "single_gpu_hours": 252.84
+          },
+          "qwen3-4b": {
+            "calls": 4526,
+            "batched_gpu_hours": 2.96,
+            "single_gpu_hours": 13.25
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 89,
+            "load_hours": 2.22,
+            "batched_gpu_hours": 174.3,
+            "calendar_days": 88,
+            "single_gpu_hours": 781.8,
+            "single_calendar_days": 391
+          },
+          "3": {
+            "model_loads": 58,
+            "load_hours": 1.45,
+            "batched_gpu_hours": 173.6,
+            "calendar_days": 58,
+            "single_gpu_hours": 778.6,
+            "single_calendar_days": 260
+          },
+          "4": {
+            "model_loads": 46,
+            "load_hours": 1.15,
+            "batched_gpu_hours": 173.3,
+            "calendar_days": 44,
+            "single_gpu_hours": 777.0,
+            "single_calendar_days": 195
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 363448,
+        "generation_gpu_hours": 240.39,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.12,
+            "single_gpu_hours": 0.52
+          },
+          "Pilot": {
+            "calls": 2268,
+            "batched_gpu_hours": 1.51,
+            "single_gpu_hours": 6.76
+          },
+          "E1_Main": {
+            "calls": 201600,
+            "batched_gpu_hours": 134.04,
+            "single_gpu_hours": 600.65
+          },
+          "E2_Leakage": {
+            "calls": 91800,
+            "batched_gpu_hours": 60.56,
+            "single_gpu_hours": 271.45
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 13.35,
+            "single_gpu_hours": 59.65
+          },
+          "E4_Stability": {
+            "calls": 11664,
+            "batched_gpu_hours": 7.22,
+            "single_gpu_hours": 32.18
+          },
+          "E8_Stress": {
+            "calls": 18144,
+            "batched_gpu_hours": 12.06,
+            "single_gpu_hours": 54.06
+          },
+          "E12_Robustness": {
+            "calls": 17532,
+            "batched_gpu_hours": 11.46,
+            "single_gpu_hours": 51.33
+          },
+          "E6_Grounding_judge": {
+            "calls": 80,
+            "batched_gpu_hours": 0.06,
+            "single_gpu_hours": 0.3
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 118995,
+            "batched_gpu_hours": 78.74,
+            "single_gpu_hours": 352.77
+          },
+          "granite-3.3-8b": {
+            "calls": 118915,
+            "batched_gpu_hours": 78.68,
+            "single_gpu_hours": 352.48
+          },
+          "phi-4-mini": {
+            "calls": 118915,
+            "batched_gpu_hours": 78.68,
+            "single_gpu_hours": 352.48
+          },
+          "qwen3-4b": {
+            "calls": 6624,
+            "batched_gpu_hours": 4.29,
+            "single_gpu_hours": 19.16
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 123,
+            "load_hours": 3.08,
+            "batched_gpu_hours": 243.5,
+            "calendar_days": 122,
+            "single_gpu_hours": 1090.4,
+            "single_calendar_days": 546
+          },
+          "3": {
+            "model_loads": 83,
+            "load_hours": 2.08,
+            "batched_gpu_hours": 242.5,
+            "calendar_days": 81,
+            "single_gpu_hours": 1085.9,
+            "single_calendar_days": 362
+          },
+          "4": {
+            "model_loads": 62,
+            "load_hours": 1.55,
+            "batched_gpu_hours": 241.9,
+            "calendar_days": 61,
+            "single_gpu_hours": 1083.7,
+            "single_calendar_days": 271
+          }
+        }
+      }
+    },
+    "large": {
+      "expected": {
+        "total_calls": 91354,
+        "generation_gpu_hours": 60.6,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.12,
+            "single_gpu_hours": 0.52
+          },
+          "Pilot": {
+            "calls": 1435,
+            "batched_gpu_hours": 0.97,
+            "single_gpu_hours": 4.33
+          },
+          "E1_Main": {
+            "calls": 34445,
+            "batched_gpu_hours": 23.16,
+            "single_gpu_hours": 103.94
+          },
+          "E2_Leakage": {
+            "calls": 26266,
+            "batched_gpu_hours": 17.47,
+            "single_gpu_hours": 78.42
+          },
+          "E3_Ablations_6": {
+            "calls": 13910,
+            "batched_gpu_hours": 9.26,
+            "single_gpu_hours": 41.41
+          },
+          "E4_Stability": {
+            "calls": 4416,
+            "batched_gpu_hours": 2.75,
+            "single_gpu_hours": 12.23
+          },
+          "E8_Stress": {
+            "calls": 2944,
+            "batched_gpu_hours": 1.83,
+            "single_gpu_hours": 8.15
+          },
+          "E12_Robustness": {
+            "calls": 7618,
+            "batched_gpu_hours": 4.95,
+            "single_gpu_hours": 22.16
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.1,
+            "single_gpu_hours": 0.44
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 22100,
+            "batched_gpu_hours": 14.71,
+            "single_gpu_hours": 65.94
+          },
+          "granite-3.3-8b": {
+            "calls": 21980,
+            "batched_gpu_hours": 14.61,
+            "single_gpu_hours": 65.5
+          },
+          "phi-4-mini": {
+            "calls": 21980,
+            "batched_gpu_hours": 14.61,
+            "single_gpu_hours": 65.5
+          },
+          "large_fourth_model": {
+            "calls": 21980,
+            "batched_gpu_hours": 14.61,
+            "single_gpu_hours": 65.5
+          },
+          "qwen3-4b": {
+            "calls": 3312,
+            "batched_gpu_hours": 2.06,
+            "single_gpu_hours": 9.17
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 34,
+            "load_hours": 0.85,
+            "batched_gpu_hours": 61.5,
+            "calendar_days": 31,
+            "single_gpu_hours": 275.0,
+            "single_calendar_days": 138
+          },
+          "3": {
+            "model_loads": 21,
+            "load_hours": 0.53,
+            "batched_gpu_hours": 61.1,
+            "calendar_days": 21,
+            "single_gpu_hours": 273.9,
+            "single_calendar_days": 92
+          },
+          "4": {
+            "model_loads": 17,
+            "load_hours": 0.43,
+            "batched_gpu_hours": 61.0,
+            "calendar_days": 16,
+            "single_gpu_hours": 273.4,
+            "single_calendar_days": 69
+          }
+        }
+      },
+      "worst_case": {
+        "total_calls": 130352,
+        "generation_gpu_hours": 85.67,
+        "experiments": {
+          "Prompt_dev": {
+            "calls": 200,
+            "batched_gpu_hours": 0.12,
+            "single_gpu_hours": 0.52
+          },
+          "Pilot": {
+            "calls": 2016,
+            "batched_gpu_hours": 1.34,
+            "single_gpu_hours": 6.01
+          },
+          "E1_Main": {
+            "calls": 48384,
+            "batched_gpu_hours": 32.17,
+            "single_gpu_hours": 144.16
+          },
+          "E2_Leakage": {
+            "calls": 36720,
+            "batched_gpu_hours": 24.22,
+            "single_gpu_hours": 108.58
+          },
+          "E3_Ablations_6": {
+            "calls": 20160,
+            "batched_gpu_hours": 13.35,
+            "single_gpu_hours": 59.65
+          },
+          "E4_Stability": {
+            "calls": 6912,
+            "batched_gpu_hours": 4.28,
+            "single_gpu_hours": 19.07
+          },
+          "E8_Stress": {
+            "calls": 4608,
+            "batched_gpu_hours": 2.85,
+            "single_gpu_hours": 12.71
+          },
+          "E12_Robustness": {
+            "calls": 11232,
+            "batched_gpu_hours": 7.23,
+            "single_gpu_hours": 32.32
+          },
+          "E6_Grounding_judge": {
+            "calls": 120,
+            "batched_gpu_hours": 0.1,
+            "single_gpu_hours": 0.44
+          }
+        },
+        "models": {
+          "qwen3-8b": {
+            "calls": 31382,
+            "batched_gpu_hours": 20.69,
+            "single_gpu_hours": 92.62
+          },
+          "granite-3.3-8b": {
+            "calls": 31262,
+            "batched_gpu_hours": 20.59,
+            "single_gpu_hours": 92.18
+          },
+          "phi-4-mini": {
+            "calls": 31262,
+            "batched_gpu_hours": 20.59,
+            "single_gpu_hours": 92.18
+          },
+          "large_fourth_model": {
+            "calls": 31262,
+            "batched_gpu_hours": 20.59,
+            "single_gpu_hours": 92.18
+          },
+          "qwen3-4b": {
+            "calls": 5184,
+            "batched_gpu_hours": 3.21,
+            "single_gpu_hours": 14.3
+          }
+        },
+        "calendar_assumed_gpu_hours_per_day": {
+          "2": {
+            "model_loads": 46,
+            "load_hours": 1.15,
+            "batched_gpu_hours": 86.8,
+            "calendar_days": 44,
+            "single_gpu_hours": 388.4,
+            "single_calendar_days": 195
+          },
+          "3": {
+            "model_loads": 30,
+            "load_hours": 0.75,
+            "batched_gpu_hours": 86.4,
+            "calendar_days": 29,
+            "single_gpu_hours": 386.7,
+            "single_calendar_days": 129
+          },
+          "4": {
+            "model_loads": 25,
+            "load_hours": 0.62,
+            "batched_gpu_hours": 86.3,
+            "calendar_days": 22,
+            "single_gpu_hours": 386.0,
+            "single_calendar_days": 97
+          }
+        }
+      }
+    },
+    "prefix_caching_sensitivity": {
+      "0.40": {
+        "draft": {
+          "expected": {
+            "2": 149.1,
+            "3": 148.5,
+            "4": 148.2
+          },
+          "worst_case": {
+            "2": 208.0,
+            "3": 207.2,
+            "4": 206.7
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 52.5,
+            "3": 52.3,
+            "4": 52.2
+          },
+          "worst_case": {
+            "2": 74.1,
+            "3": 73.8,
+            "4": 73.7
+          }
+        }
+      },
+      "0.60": {
+        "draft": {
+          "expected": {
+            "2": 136.5,
+            "3": 135.9,
+            "4": 135.6
+          },
+          "worst_case": {
+            "2": 190.3,
+            "3": 189.6,
+            "4": 189.2
+          }
+        },
+        "large": {
+          "expected": {
+            "2": 48.0,
+            "3": 47.8,
+            "4": 47.7
+          },
+          "worst_case": {
+            "2": 67.9,
+            "3": 67.6,
+            "4": 67.5
+          }
+        }
+      }
+    }
+  }
+}

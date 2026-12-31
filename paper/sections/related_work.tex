@@ -1,0 +1,11 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Econometric VaR and ES combination.}
+Forecast combination is well established in economics~\cite{timmermann2006comb}. Prior work studies conditional quantile combination~\cite{giacomini2005quantile}, penalized quantile-regression combination for VaR~\cite{bayer2018varcomb}, and joint VaR--ES forecast combinations~\cite{taylor2020varcomb}. Across 90 candidate risk models, Taylor and Wang show that a small, diverse pool of six methods with performance-based weighting outperforms the full pool~\cite{taylor2025largepool}. Adaptive combination under model uncertainty also builds on dynamic model averaging~\cite{raftery2010dma} and online exponential weighting~\cite{cesabianchi2006plg}, which motivates our non-LLM comparator B9.
+
+\textbf{LLMs for financial risk and model routing.}
+Recent studies ask LLMs to estimate VaR, ES, or volatility directly~\cite{pele2026llmvar,yatawara2026volatility,lim2026volatility,asaad2026volatility}, or apply time-series foundation models to VaR~\cite{goel2024tsfmvar}; Yatawara documents scale and calibration issues in direct LLM volatility forecasts~\cite{yatawara2026volatility}. Closest methodologically are LLM forecast routers: REATS fine-tunes an LLM with SFT and RL to output adaptive ensemble weights and explanations on general time series~\cite{zhang2026reats}, while other studies use LLMs for single-model selection~\cite{wei2025llmms}, macroeconomic survey combination~\cite{ren2025llmcomb}, or budgeted foundation-model routing~\cite{nagashima2026fwb}. Unlike these works, we evaluate un-tuned open-weight LLMs outputting convex weights over a curated econometric and ML tail-risk pool.
+
+\textbf{Look-ahead leakage and agent reliability.}
+Look-ahead bias and pretraining memorization are major threats in financial LLM evaluation~\cite{sarkar2024lookahead,glasserman2024lookahead,lopezlira2025memorization,wu2026lookahead}. Zhao and Chen further document an ``experience mirage'' in which trailing returns mislead financial LLM agents~\cite{zhao2026mirage}. We therefore enforce post-cutoff primary testing, compare pre- versus post-cutoff and named versus anonymized briefings, benchmark against equal-weight and online combiners, and audit weight stability and rationale factuality.

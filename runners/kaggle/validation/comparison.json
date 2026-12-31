@@ -1,0 +1,785 @@
+{
+  "criteria_source": "protocol/PROTOCOL_v2.md",
+  "colab_source": "results/pilot/pilot_calls.jsonl",
+  "colab_sha256": "1734b145a41a19ebc146ef26d22aa2692dee7a7c54f4482393375b4dc53eebd1",
+  "blocking_pass": false,
+  "blocking_by_model": {
+    "qwen3-8b": {
+      "calls": 16,
+      "usable": 16,
+      "imputed": 0,
+      "colab_usable": 16,
+      "mismatches": 3,
+      "pass": false
+    },
+    "granite-3.3-8b": {
+      "calls": 16,
+      "usable": 16,
+      "imputed": 0,
+      "colab_usable": 16,
+      "mismatches": 5,
+      "pass": false
+    },
+    "phi-4-mini": {
+      "calls": 16,
+      "usable": 16,
+      "imputed": 0,
+      "colab_usable": 16,
+      "mismatches": 1,
+      "pass": false
+    }
+  },
+  "identity_mismatches": [
+    {
+      "call_id": "pilot|granite-3.3-8b|M2|dev_named|P2|2020-01-03",
+      "field": "prompt_sha256",
+      "kaggle": "04b9ee87f956f10a930c365e3556dc0753805f77a7f513d78017a6dc8451e6a5",
+      "colab": "090768cb2305b3f662b707ff976eafd5c8efecb0b8e71c97eeadbdf2c971e49b"
+    },
+    {
+      "call_id": "pilot|granite-3.3-8b|M2|dev_named|P2|2021-04-30",
+      "field": "prompt_sha256",
+      "kaggle": "975742d6910bf83754d3abf4668b214f12c1ba1818407d4da8cc8fdf36b810e0",
+      "colab": "c276dd2ff21fcef25a24599ed74b8042e5c3afa23bac1bf92b9f95b294b6259f"
+    },
+    {
+      "call_id": "pilot|granite-3.3-8b|M2|dev_named|P5|2021-11-12",
+      "field": "prompt_sha256",
+      "kaggle": "7f6c499bc4c8a756ce49039ce7e0817566b5deea1783d35489e0cbe6f661488b",
+      "colab": "3d9fd0df583b3e3a23c83a0bef20453ca8d20a2c7d5ac0ea174d37951ade5782"
+    },
+    {
+      "call_id": "pilot|granite-3.3-8b|M2|dev_named|P6|2020-10-16",
+      "field": "prompt_sha256",
+      "kaggle": "5f889ff41e867526c6611c31355e1c52ac1f97794bb24890289cd73ccd1888af",
+      "colab": "e25ad478bae10f5cd002bfbb40455cc95c28cfb9849029bc61f26bfe50f676a8"
+    },
+    {
+      "call_id": "pilot|granite-3.3-8b|M2|dev_named|P4|2021-08-06",
+      "field": "prompt_sha256",
+      "kaggle": "34372a87517f8552111b2c7756ff17b896b7208d1973cc9deb787ea8991fc201",
+      "colab": "a7402688bef907f5074d2461a57e15781d909852fc9dd9fa727c632b86e79d70"
+    },
+    {
+      "call_id": "pilot|phi-4-mini|M2|dev_named|P6|2022-05-27",
+      "field": "prompt_sha256",
+      "kaggle": "3e676c12f20e1d65529721c1f845ce65d8665ee0f7acfef3028d52d8babe4f5e",
+      "colab": "1a75e35aeabb0838dd03bf8e2995f202255cbc5c1e11955bba8f085a2765828d"
+    },
+    {
+      "call_id": "pilot|qwen3-8b|M2|dev_named|P2|2020-01-03",
+      "field": "prompt_sha256",
+      "kaggle": "5652e78a32e20a65d48367caf85fb17a7008dde0df5d5b599592a1415cbd52f0",
+      "colab": "d388789be471a393dc1e457a6139a7432c8dab581ed7226435a12d3a916d9eaf"
+    },
+    {
+      "call_id": "pilot|qwen3-8b|M2|dev_named|P4|2020-04-03",
+      "field": "prompt_sha256",
+      "kaggle": "4a4b4fbe5745a4223bf65c813983f16dade29fa6538b2de3c4ee4a7da86e71f5",
+      "colab": "34f17b15a4416a6517b0d12823a8c13cf1bc5fcb9fc4d064364ff2036a2f046b"
+    },
+    {
+      "call_id": "pilot|qwen3-8b|M2|dev_named|P6|2022-05-27",
+      "field": "prompt_sha256",
+      "kaggle": "0456d5d62b92083fad7b5d9f352465bad961d1e2abb2628df8f497d62cf333d6",
+      "colab": "cc499c2b5fd27a7eef7cfa5fa9e2f2fa46f2e76cad850c722294827dbe3bc636"
+    }
+  ],
+  "parity_pass": false,
+  "parity_is_blocking": false,
+  "basis": "Same call IDs and identical prompt hashes. Signed differences are Kaggle minus Colab.",
+  "decoding": {
+    "kaggle": {
+      "batch_size": 16,
+      "max_tokens": 512,
+      "min_raw_sum": 0.25,
+      "max_raw_sum": 4.0,
+      "enable_prefix_caching": true
+    },
+    "colab": {
+      "batch_size": 16,
+      "max_tokens": 512,
+      "min_raw_sum": 0.25,
+      "max_raw_sum": 4.0,
+      "enable_prefix_caching": true
+    },
+    "kaggle_engine": {
+      "Qwen/Qwen3-8B-AWQ": {
+        "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": "awq_marlin"
+      },
+      "drawais/Granite-3.3-8B-Instruct-AWQ-INT4": {
+        "revision": "b8e10f889dc1ae7bf649da03342484ae548a4e43",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": null
+      },
+      "microsoft/Phi-4-mini-instruct": {
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": null
+      },
+      "Qwen/Qwen3-4B-AWQ": {
+        "revision": "74d4bd2bd4bff9cafc9345221320bffb08b406a3",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": "awq_marlin"
+      }
+    },
+    "colab_engine": {
+      "Qwen/Qwen3-8B-AWQ": {
+        "revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": "awq_marlin"
+      },
+      "drawais/Granite-3.3-8B-Instruct-AWQ-INT4": {
+        "revision": "b8e10f889dc1ae7bf649da03342484ae548a4e43",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": null
+      },
+      "microsoft/Phi-4-mini-instruct": {
+        "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+        "dtype": "float16",
+        "max_model_len": 4096,
+        "enable_prefix_caching": true,
+        "gpu_memory_utilization": 0.88,
+        "trust_remote_code": true,
+        "quantization": null
+      }
+    },
+    "kaggle_logged_summaries": {
+      "min_raw_sum": [
+        0.25
+      ],
+      "max_raw_sum": [
+        4.0
+      ],
+      "enable_prefix_caching": [
+        true
+      ]
+    }
+  },
+  "models": {
+    "qwen3-8b": {
+      "matched_calls": 13,
+      "temperature_zero_calls": 13,
+      "weighted_calls": 13,
+      "kaggle_usable": 13,
+      "colab_usable": 13,
+      "l1_le_0_10_count": 8,
+      "l1_le_0_10_share": 0.6153846153846154,
+      "mean_l1": 0.21695484515484514,
+      "max_l1": 1.0333999999999999,
+      "mean_absolute_weight_difference": 0.024106093906093907,
+      "kaggle_mean_effective_n": 3.605723900477834,
+      "colab_mean_effective_n": 4.055726489272365,
+      "effective_n_difference": -0.4500025887945309,
+      "kaggle_repair_rate": 0.07692307692307693,
+      "colab_repair_rate": 0.0,
+      "repair_rate_difference_pp": 7.6923076923076925,
+      "regime_agreement": 0.9230769230769231,
+      "m2_action_agreement": 1.0,
+      "kaggle_seconds_per_call": 4.456069230769231,
+      "colab_seconds_per_call": 3.8244615384615384,
+      "parity_pass": false,
+      "all_matched": {
+        "matched_calls": 16,
+        "temperature_zero_calls": 16,
+        "weighted_calls": 16,
+        "kaggle_usable": 16,
+        "colab_usable": 16,
+        "l1_le_0_10_count": 8,
+        "l1_le_0_10_share": 0.5,
+        "mean_l1": 0.29250243435057793,
+        "max_l1": 1.0333999999999999,
+        "mean_absolute_weight_difference": 0.03250027048339755,
+        "kaggle_mean_effective_n": 3.7468824730746038,
+        "colab_mean_effective_n": 4.203720754989937,
+        "effective_n_difference": -0.45683828191533316,
+        "kaggle_repair_rate": 0.0625,
+        "colab_repair_rate": 0.0,
+        "repair_rate_difference_pp": 6.25,
+        "regime_agreement": 0.9375,
+        "m2_action_agreement": 1.0,
+        "kaggle_seconds_per_call": 4.23484375,
+        "colab_seconds_per_call": 3.94181875,
+        "parity_pass": false
+      },
+      "by_system": {
+        "M1": {
+          "matched_calls": 8,
+          "temperature_zero_calls": 8,
+          "weighted_calls": 8,
+          "kaggle_usable": 8,
+          "colab_usable": 8,
+          "l1_le_0_10_count": 5,
+          "l1_le_0_10_share": 0.625,
+          "mean_l1": 0.21164253246753245,
+          "max_l1": 1.0333999999999999,
+          "mean_absolute_weight_difference": 0.023515836940836938,
+          "kaggle_mean_effective_n": 3.31726329492604,
+          "colab_mean_effective_n": 3.5441046029544085,
+          "effective_n_difference": -0.22684130802836844,
+          "kaggle_repair_rate": 0.125,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 12.5,
+          "regime_agreement": 0.875,
+          "m2_action_agreement": null,
+          "kaggle_seconds_per_call": 5.1934875,
+          "colab_seconds_per_call": 3.5932375,
+          "parity_pass": false
+        },
+        "M2": {
+          "matched_calls": 5,
+          "temperature_zero_calls": 5,
+          "weighted_calls": 5,
+          "kaggle_usable": 5,
+          "colab_usable": 5,
+          "l1_le_0_10_count": 3,
+          "l1_le_0_10_share": 0.6,
+          "mean_l1": 0.2254545454545455,
+          "max_l1": 0.7272727272727273,
+          "mean_absolute_weight_difference": 0.025050505050505052,
+          "kaggle_mean_effective_n": 4.0672608693607035,
+          "colab_mean_effective_n": 4.874321507381095,
+          "effective_n_difference": -0.8070606380203911,
+          "kaggle_repair_rate": 0.0,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 0.0,
+          "regime_agreement": 1.0,
+          "m2_action_agreement": 1.0,
+          "kaggle_seconds_per_call": 3.2762000000000002,
+          "colab_seconds_per_call": 4.194419999999999,
+          "parity_pass": false
+        }
+      }
+    },
+    "granite-3.3-8b": {
+      "matched_calls": 11,
+      "temperature_zero_calls": 11,
+      "weighted_calls": 11,
+      "kaggle_usable": 11,
+      "colab_usable": 11,
+      "l1_le_0_10_count": 4,
+      "l1_le_0_10_share": 0.36363636363636365,
+      "mean_l1": 0.38428062974242766,
+      "max_l1": 1.4495412844036697,
+      "mean_absolute_weight_difference": 0.04269784774915863,
+      "kaggle_mean_effective_n": 5.85495233080209,
+      "colab_mean_effective_n": 5.881071371846006,
+      "effective_n_difference": -0.02611904104391627,
+      "kaggle_repair_rate": 0.09090909090909091,
+      "colab_repair_rate": 0.0,
+      "repair_rate_difference_pp": 9.090909090909092,
+      "regime_agreement": 0.9090909090909091,
+      "m2_action_agreement": 1.0,
+      "kaggle_seconds_per_call": 5.436354545454545,
+      "colab_seconds_per_call": 4.988554545454545,
+      "parity_pass": false,
+      "all_matched": {
+        "matched_calls": 16,
+        "temperature_zero_calls": 16,
+        "weighted_calls": 16,
+        "kaggle_usable": 16,
+        "colab_usable": 16,
+        "l1_le_0_10_count": 4,
+        "l1_le_0_10_share": 0.25,
+        "mean_l1": 0.4479993505012484,
+        "max_l1": 1.4495412844036697,
+        "mean_absolute_weight_difference": 0.04977770561124982,
+        "kaggle_mean_effective_n": 6.126766872557555,
+        "colab_mean_effective_n": 6.194497421744071,
+        "effective_n_difference": -0.06773054918651589,
+        "kaggle_repair_rate": 0.0625,
+        "colab_repair_rate": 0.0,
+        "repair_rate_difference_pp": 6.25,
+        "regime_agreement": 0.9375,
+        "m2_action_agreement": 1.0,
+        "kaggle_seconds_per_call": 5.00449375,
+        "colab_seconds_per_call": 5.11746875,
+        "parity_pass": false
+      },
+      "by_system": {
+        "M1": {
+          "matched_calls": 8,
+          "temperature_zero_calls": 8,
+          "weighted_calls": 8,
+          "kaggle_usable": 8,
+          "colab_usable": 8,
+          "l1_le_0_10_count": 3,
+          "l1_le_0_10_share": 0.375,
+          "mean_l1": 0.44161756173622946,
+          "max_l1": 1.4495412844036697,
+          "mean_absolute_weight_difference": 0.04906861797069216,
+          "kaggle_mean_effective_n": 5.37699180921012,
+          "colab_mean_effective_n": 5.237750860492695,
+          "effective_n_difference": 0.13924094871742465,
+          "kaggle_repair_rate": 0.125,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 12.5,
+          "regime_agreement": 0.875,
+          "m2_action_agreement": null,
+          "kaggle_seconds_per_call": 5.9545875,
+          "colab_seconds_per_call": 4.833525,
+          "parity_pass": false
+        },
+        "M2": {
+          "matched_calls": 3,
+          "temperature_zero_calls": 3,
+          "weighted_calls": 3,
+          "kaggle_usable": 3,
+          "colab_usable": 3,
+          "l1_le_0_10_count": 1,
+          "l1_le_0_10_share": 0.3333333333333333,
+          "mean_l1": 0.2313821444256227,
+          "max_l1": 0.5281385281385281,
+          "mean_absolute_weight_difference": 0.02570912715840252,
+          "kaggle_mean_effective_n": 7.129513721714011,
+          "colab_mean_effective_n": 7.596592735454838,
+          "effective_n_difference": -0.4670790137408263,
+          "kaggle_repair_rate": 0.0,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 0.0,
+          "regime_agreement": 1.0,
+          "m2_action_agreement": 1.0,
+          "kaggle_seconds_per_call": 4.0544,
+          "colab_seconds_per_call": 5.401966666666667,
+          "parity_pass": false
+        }
+      }
+    },
+    "phi-4-mini": {
+      "matched_calls": 15,
+      "temperature_zero_calls": 15,
+      "weighted_calls": 15,
+      "kaggle_usable": 15,
+      "colab_usable": 15,
+      "l1_le_0_10_count": 14,
+      "l1_le_0_10_share": 0.9333333333333333,
+      "mean_l1": 0.06666666666666667,
+      "max_l1": 0.9,
+      "mean_absolute_weight_difference": 0.007407407407407408,
+      "kaggle_mean_effective_n": 4.609119061321479,
+      "colab_mean_effective_n": 4.728236852853064,
+      "effective_n_difference": -0.11911779153158442,
+      "kaggle_repair_rate": 0.0,
+      "colab_repair_rate": 0.0,
+      "repair_rate_difference_pp": 0.0,
+      "regime_agreement": 1.0,
+      "m2_action_agreement": 1.0,
+      "kaggle_seconds_per_call": 2.742773333333333,
+      "colab_seconds_per_call": 2.6459266666666665,
+      "parity_pass": false,
+      "all_matched": {
+        "matched_calls": 16,
+        "temperature_zero_calls": 16,
+        "weighted_calls": 16,
+        "kaggle_usable": 16,
+        "colab_usable": 16,
+        "l1_le_0_10_count": 14,
+        "l1_le_0_10_share": 0.875,
+        "mean_l1": 0.11118421052631579,
+        "max_l1": 0.9,
+        "mean_absolute_weight_difference": 0.012353801169590643,
+        "kaggle_mean_effective_n": 4.699836998776766,
+        "colab_mean_effective_n": 4.84294932227702,
+        "effective_n_difference": -0.1431123235002545,
+        "kaggle_repair_rate": 0.0,
+        "colab_repair_rate": 0.0,
+        "repair_rate_difference_pp": 0.0,
+        "regime_agreement": 1.0,
+        "m2_action_agreement": 1.0,
+        "kaggle_seconds_per_call": 2.6981,
+        "colab_seconds_per_call": 2.64769375,
+        "parity_pass": false
+      },
+      "by_system": {
+        "M1": {
+          "matched_calls": 8,
+          "temperature_zero_calls": 8,
+          "weighted_calls": 8,
+          "kaggle_usable": 8,
+          "colab_usable": 8,
+          "l1_le_0_10_count": 7,
+          "l1_le_0_10_share": 0.875,
+          "mean_l1": 0.1125,
+          "max_l1": 0.9,
+          "mean_absolute_weight_difference": 0.0125,
+          "kaggle_mean_effective_n": 4.302699004473686,
+          "colab_mean_effective_n": 4.56610896615951,
+          "effective_n_difference": -0.26340996168582365,
+          "kaggle_repair_rate": 0.0,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 0.0,
+          "regime_agreement": 1.0,
+          "m2_action_agreement": null,
+          "kaggle_seconds_per_call": 3.3682,
+          "colab_seconds_per_call": 2.9206749999999997,
+          "parity_pass": false
+        },
+        "M2": {
+          "matched_calls": 7,
+          "temperature_zero_calls": 7,
+          "weighted_calls": 7,
+          "kaggle_usable": 7,
+          "colab_usable": 7,
+          "l1_le_0_10_count": 7,
+          "l1_le_0_10_share": 1.0,
+          "mean_l1": 0.014285714285714282,
+          "max_l1": 0.09999999999999998,
+          "mean_absolute_weight_difference": 0.0015873015873015869,
+          "kaggle_mean_effective_n": 4.959313412004671,
+          "colab_mean_effective_n": 4.913525866217126,
+          "effective_n_difference": 0.04578754578754474,
+          "kaggle_repair_rate": 0.0,
+          "colab_repair_rate": 0.0,
+          "repair_rate_difference_pp": 0.0,
+          "regime_agreement": 1.0,
+          "m2_action_agreement": 1.0,
+          "kaggle_seconds_per_call": 2.028,
+          "colab_seconds_per_call": 2.331928571428571,
+          "parity_pass": true
+        }
+      }
+    }
+  },
+  "overall": {
+    "matched_calls": 39,
+    "temperature_zero_calls": 39,
+    "weighted_calls": 39,
+    "kaggle_usable": 39,
+    "colab_usable": 39,
+    "l1_le_0_10_count": 26,
+    "l1_le_0_10_share": 0.6666666666666666,
+    "mean_l1": 0.20634615164563308,
+    "max_l1": 1.4495412844036697,
+    "mean_absolute_weight_difference": 0.02292735018284812,
+    "kaggle_mean_effective_n": 4.626042878586078,
+    "colab_mean_effective_n": 4.82922518573443,
+    "effective_n_difference": -0.20318230714835206,
+    "kaggle_repair_rate": 0.05128205128205128,
+    "colab_repair_rate": 0.0,
+    "repair_rate_difference_pp": 5.128205128205128,
+    "regime_agreement": 0.9487179487179487,
+    "m2_action_agreement": 1.0,
+    "kaggle_seconds_per_call": 4.0736,
+    "colab_seconds_per_call": 3.6995128205128207,
+    "parity_pass": false
+  },
+  "overall_all_matched": {
+    "matched_calls": 48,
+    "temperature_zero_calls": 48,
+    "weighted_calls": 48,
+    "kaggle_usable": 48,
+    "colab_usable": 48,
+    "l1_le_0_10_count": 26,
+    "l1_le_0_10_share": 0.5416666666666666,
+    "mean_l1": 0.28389533179271403,
+    "max_l1": 1.4495412844036697,
+    "mean_absolute_weight_difference": 0.031543925754746,
+    "kaggle_mean_effective_n": 4.8578287814696415,
+    "colab_mean_effective_n": 5.080389166337009,
+    "effective_n_difference": -0.22256038486736784,
+    "kaggle_repair_rate": 0.041666666666666664,
+    "colab_repair_rate": 0.0,
+    "repair_rate_difference_pp": 4.166666666666666,
+    "regime_agreement": 0.9583333333333334,
+    "m2_action_agreement": 1.0,
+    "kaggle_seconds_per_call": 3.9791458333333334,
+    "colab_seconds_per_call": 3.9023270833333332,
+    "parity_pass": false
+  },
+  "all_calls": {
+    "total": 77,
+    "dev_only": true,
+    "counts": {
+      "e2/granite-3.3-8b/ID_PROBE": {
+        "valid": 1
+      },
+      "e2/granite-3.3-8b/M1": {
+        "valid_normalized": 1
+      },
+      "e2/granite-3.3-8b/M2": {
+        "valid": 1
+      },
+      "e2/granite-3.3-8b/MEM_PROBE": {
+        "valid": 1
+      },
+      "e2/phi-4-mini/ID_PROBE": {
+        "valid": 1
+      },
+      "e2/phi-4-mini/M1": {
+        "valid_normalized": 1
+      },
+      "e2/phi-4-mini/M2": {
+        "valid_normalized": 1
+      },
+      "e2/phi-4-mini/MEM_PROBE": {
+        "valid": 1
+      },
+      "e2/qwen3-8b/ID_PROBE": {
+        "valid": 1
+      },
+      "e2/qwen3-8b/M1": {
+        "valid": 1
+      },
+      "e2/qwen3-8b/M2": {
+        "valid": 1
+      },
+      "e2/qwen3-8b/MEM_PROBE": {
+        "valid": 1
+      },
+      "e4/granite-3.3-8b/M1": {
+        "valid": 1,
+        "valid_normalized": 1
+      },
+      "e4/granite-3.3-8b/M2": {
+        "valid_normalized": 1,
+        "valid": 1
+      },
+      "e4/phi-4-mini/M1": {
+        "valid_normalized": 2
+      },
+      "e4/phi-4-mini/M2": {
+        "valid_normalized": 2
+      },
+      "e4/qwen3-8b/M1": {
+        "valid": 1,
+        "valid_normalized": 1
+      },
+      "e4/qwen3-8b/M2": {
+        "valid": 1,
+        "valid_normalized": 1
+      },
+      "e6/granite-3.3-8b/TOP1": {
+        "valid": 1
+      },
+      "e6/phi-4-mini/TOP1": {
+        "valid": 1
+      },
+      "e6/qwen3-4b/M1": {
+        "valid": 1
+      },
+      "e6/qwen3-4b/M2": {
+        "valid": 1
+      },
+      "e6/qwen3-8b/TOP1": {
+        "valid": 1
+      },
+      "pilot/granite-3.3-8b/M1": {
+        "valid_normalized": 5,
+        "valid": 3
+      },
+      "pilot/granite-3.3-8b/M2": {
+        "valid_normalized": 7,
+        "valid": 1
+      },
+      "pilot/phi-4-mini/M1": {
+        "valid_normalized": 4,
+        "valid": 4
+      },
+      "pilot/phi-4-mini/M2": {
+        "valid": 5,
+        "valid_normalized": 3
+      },
+      "pilot/qwen3-8b/M1": {
+        "valid_normalized": 2,
+        "valid": 6
+      },
+      "pilot/qwen3-8b/M2": {
+        "valid": 7,
+        "valid_normalized": 1
+      }
+    },
+    "repairs": 3
+  },
+  "tasks": [
+    {
+      "experiment": "pilot",
+      "model": "qwen3-8b",
+      "experiments": [
+        "pilot",
+        "e2",
+        "e4",
+        "e6"
+      ],
+      "shards": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "gpu": "0",
+      "started_at": 1798665792.453992,
+      "returncode": 0,
+      "log": "logs/job-000_pilot_qwen3-8b_gpu0.log",
+      "finished_at": 1798666148.581517,
+      "forced": false
+    },
+    {
+      "experiment": "pilot",
+      "model": "granite-3.3-8b",
+      "experiments": [
+        "pilot",
+        "e2",
+        "e4",
+        "e6"
+      ],
+      "shards": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "gpu": "1",
+      "started_at": 1798665792.4793243,
+      "returncode": 0,
+      "log": "logs/job-001_pilot_granite-3.3-8b_gpu1.log",
+      "finished_at": 1798666165.6126416,
+      "forced": false
+    },
+    {
+      "experiment": "pilot",
+      "model": "phi-4-mini",
+      "experiments": [
+        "pilot",
+        "e2",
+        "e4",
+        "e6"
+      ],
+      "shards": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "gpu": "0",
+      "started_at": 1798666148.6074479,
+      "returncode": 0,
+      "log": "logs/job-002_pilot_phi-4-mini_gpu0.log",
+      "finished_at": 1798666447.6491632,
+      "forced": false
+    },
+    {
+      "experiment": "e6",
+      "model": "qwen3-4b",
+      "experiments": [
+        "e6"
+      ],
+      "shards": [
+        0
+      ],
+      "gpu": "1",
+      "started_at": 1798666165.6351867,
+      "returncode": 0,
+      "log": "logs/job-003_e6_qwen3-4b_gpu1.log",
+      "finished_at": 1798666378.634096,
+      "forced": false
+    }
+  ],
+  "gpus": [
+    {
+      "index": "0",
+      "name": "Tesla T4",
+      "memory_mib": "15360"
+    },
+    {
+      "index": "1",
+      "name": "Tesla T4",
+      "memory_mib": "15360"
+    }
+  ],
+  "gpu_samples": {
+    "samples": 125,
+    "both_utilized": 42,
+    "both_memory_loaded": 80
+  },
+  "storage_final": {
+    "time": 1798666447.6688113,
+    "label": "before_cleanup",
+    "hf_home": "/tmp/agentic-risk-b9_l9c3q/hf",
+    "tmp": {
+      "path": "/tmp/agentic-risk-b9_l9c3q",
+      "total_bytes": 8758385086464,
+      "used_bytes": 6106474786816,
+      "free_bytes": 2651893522432
+    },
+    "working": {
+      "path": "/kaggle/working",
+      "total_bytes": 20957446144,
+      "used_bytes": 761856,
+      "free_bytes": 20939907072
+    },
+    "weights": {
+      ".locks": {
+        "bytes": 0,
+        "files": 55
+      },
+      "blobs": {
+        "bytes": 20976214596,
+        "files": 25
+      },
+      "models--Qwen--Qwen3-4B-AWQ": {
+        "bytes": 4490997,
+        "files": 12
+      },
+      "models--Qwen--Qwen3-8B-AWQ": {
+        "bytes": 4565617,
+        "files": 13
+      },
+      "models--drawais--Granite-3.3-8B-Instruct-AWQ-INT4": {
+        "bytes": 3500700,
+        "files": 14
+      },
+      "models--microsoft--Phi-4-mini-instruct": {
+        "bytes": 6466653,
+        "files": 21
+      }
+    },
+    "working_content": {
+      "bytes": 485257,
+      "files": 30
+    },
+    "gpu": [
+      "0, 0, 0",
+      "1, 0, 0"
+    ]
+  },
+  "colab_full_pilot_seconds_per_call": {
+    "qwen3-8b": 3.9651699999999996,
+    "granite-3.3-8b": 5.3132675,
+    "phi-4-mini": 2.9331775
+  }
+}

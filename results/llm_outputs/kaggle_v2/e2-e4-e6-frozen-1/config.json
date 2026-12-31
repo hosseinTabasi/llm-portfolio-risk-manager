@@ -1,0 +1,27 @@
+{
+  "run_id": "e2-e4-e6-frozen-1",
+  "experiments": [
+    "e2",
+    "e4",
+    "e6"
+  ],
+  "models": null,
+  "shards": 2,
+  "select_shards": null,
+  "settings": {
+    "batch_size": 16,
+    "max_tokens": 512,
+    "min_raw_sum": 0.25,
+    "max_raw_sum": 4.0,
+    "conditions": "",
+    "disable_prefix_caching": false
+  },
+  "backend": "vllm",
+  "platform": "kaggle_t4x2",
+  "bundle_id": "b5ed0b578fb230ad9d500e557d4691716df91a19c5d3b5bf126e6e841e0661c6",
+  "dataset": "agentic-risk-v2-bundle",
+  "max_hours": 7.5,
+  "grace_seconds": 900,
+  "mock_stop_after_batches": null,
+  "fingerprint": "c8ca287849495704eb86f5f40bd59298d2e5361372b4eba17ff6452db3d69d15"
+}

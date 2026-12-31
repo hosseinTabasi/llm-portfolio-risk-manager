@@ -1,0 +1,1789 @@
+{
+  "primary_round": "round2",
+  "labels_ordinal": [
+    "fully_grounded",
+    "partially_grounded",
+    "unsupported"
+  ],
+  "disclosure": "AI-rated and non-independent dual-AI-rater audit. Not a human audit. Not used to validate an LLM judge.",
+  "validation": {
+    "valid": true,
+    "files": {
+      "key": {
+        "rows": 60
+      },
+      "round1_A_sheet": {
+        "rows": 60
+      },
+      "round1_A": {
+        "rows": 60
+      },
+      "round1_B_sheet": {
+        "rows": 60
+      },
+      "round1_B": {
+        "rows": 60
+      },
+      "round2_A_sheet": {
+        "rows": 60
+      },
+      "round2_A": {
+        "rows": 60
+      },
+      "round2_B_sheet": {
+        "rows": 60
+      },
+      "round2_B": {
+        "rows": 60
+      }
+    },
+    "normalizations": [],
+    "errors": []
+  },
+  "inputs": {
+    "key": {
+      "path": "audit_blinded_e1/audit_key/unblinding_key.csv",
+      "sha256": "e5ff8ca00c91d846f5b326ef1e3b1327baab33ce98b6cf1df1f713341c0f5dac"
+    },
+    "round1_A": {
+      "path": "audit_raters/rater_A/completed.csv",
+      "sha256": "b1ed418756ed1fca8b81492993966a2023aa56b96bfdf148926f4422d2767776"
+    },
+    "round1_A_sheet": {
+      "path": "audit_raters/rater_A/rater_A.csv",
+      "sha256": "81f2076b1fec4ca6e4be8cf2548b6a0c7449b27a39f184751b76f88ea2f03802"
+    },
+    "round1_B": {
+      "path": "audit_raters/rater_B/completed.csv",
+      "sha256": "739aa87962899e256fa8c2447f5878392c0ae44e91ab71db068deacaf714a64f"
+    },
+    "round1_B_sheet": {
+      "path": "audit_raters/rater_B/rater_B.csv",
+      "sha256": "0a86fc37b69337b08bdd3487956f3486bc993ccaeea480428c02c7f942aabd48"
+    },
+    "round2_A": {
+      "path": "audit_raters/rater_A/completed_v2.csv",
+      "sha256": "daa287710f3de0bd8726d312b0be9e5474ef18085c8bf9ee34988c55e4999602"
+    },
+    "round2_A_sheet": {
+      "path": "audit_raters/rater_A/rater_A_v2.csv",
+      "sha256": "896622a56fec8e093e4b46b3b726d32f8e284ed04879fef78fd8a14b0f66a1cc"
+    },
+    "round2_B": {
+      "path": "audit_raters/rater_B/completed_v2.csv",
+      "sha256": "72697d3b5b7e73d3186745a3660d7ab64edbed4f28629557df4c3571cca2acb4"
+    },
+    "round2_B_sheet": {
+      "path": "audit_raters/rater_B/rater_B_v2.csv",
+      "sha256": "770d7a9015ed0cb6da5b4e58bfdc2955d642562e5e249400eaa2330146436dae"
+    }
+  },
+  "methods": {
+    "pairing": "Ratings joined by item_id; rows sorted by item_id before resampling.",
+    "quadratic_weights": "Disagreement weight = (i-j)^2 / 4, with labels coded 0, 1, 2.",
+    "bootstrap_seed": 20261231,
+    "bootstrap_reps": 5000,
+    "ci_method": "Two-sided 95% percentile bootstrap with linear quantiles. Items are resampled with replacement, keeping both raters' labels paired. Each unblinded subgroup is resampled within that subgroup using a fresh numpy.random.default_rng initialized to the same seed.",
+    "undefined_kappa": "Kappa is null when expected disagreement is zero. Undefined bootstrap replicates are excluded for that metric and counted.",
+    "small_n": "Groups with fewer than 30 items are flagged as small; CIs require at least 2 items.",
+    "nonfull": "A non-full label is partially_grounded or unsupported.",
+    "limitations": "Item-level bootstrap treats audited items as independent and does not account for possible dependence between items from the same decision date. Subgroup analyses are descriptive.",
+    "scale": "All shares and agreement rates are reported on a 0-1 scale."
+  },
+  "round2_primary": [
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "overall",
+      "model": "all",
+      "system": "all",
+      "n": 60,
+      "small_n": false,
+      "counts": {
+        "A": {
+          "fully_grounded": 9,
+          "partially_grounded": 41,
+          "unsupported": 10
+        },
+        "B": {
+          "fully_grounded": 2,
+          "partially_grounded": 46,
+          "unsupported": 12
+        }
+      },
+      "agreement_count": 51,
+      "any_nonfull_count": 58,
+      "both_nonfull_count": 51,
+      "both_fully_grounded_count": 2,
+      "estimates": {
+        "raw_agreement": 0.85,
+        "cohen_kappa": 0.6573604060913706,
+        "quadratic_weighted_kappa": 0.7244897959183674,
+        "share_any_nonfull": 0.9666666666666667,
+        "share_both_nonfull": 0.85
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.75,
+            0.9333333333333333
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.4366064809912104,
+            0.8431677729457537
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.5411674669867946,
+            0.868858896232083
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.9166666666666666,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.75,
+            0.9333333333333333
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            2,
+            7,
+            0
+          ],
+          [
+            0,
+            39,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "notes": []
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model",
+      "model": "granite-3.3-8b",
+      "system": "all",
+      "n": 20,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 4,
+          "partially_grounded": 14,
+          "unsupported": 2
+        },
+        "B": {
+          "fully_grounded": 0,
+          "partially_grounded": 17,
+          "unsupported": 3
+        }
+      },
+      "agreement_count": 15,
+      "any_nonfull_count": 20,
+      "both_nonfull_count": 16,
+      "both_fully_grounded_count": 0,
+      "estimates": {
+        "raw_agreement": 0.75,
+        "cohen_kappa": 0.35897435897435914,
+        "quadratic_weighted_kappa": 0.47916666666666674,
+        "share_any_nonfull": 1.0,
+        "share_both_nonfull": 0.8
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.55,
+            0.95
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            -0.0714285714285714,
+            0.75
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            0.782608695652174
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.6,
+            0.95
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            13,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "notes": [
+        "Small sample (n=20); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "share_any_nonfull is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model",
+      "model": "phi-4-mini",
+      "system": "all",
+      "n": 20,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 1,
+          "partially_grounded": 11,
+          "unsupported": 8
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 10,
+          "unsupported": 9
+        }
+      },
+      "agreement_count": 19,
+      "any_nonfull_count": 19,
+      "both_nonfull_count": 19,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 0.95,
+        "cohen_kappa": 0.9078341013824884,
+        "quadratic_weighted_kappa": 0.9253731343283582,
+        "share_any_nonfull": 0.95,
+        "share_both_nonfull": 0.95
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.6875,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ]
+      },
+      "notes": [
+        "Small sample (n=20); descriptive only, bootstrap CIs are unstable and may understate uncertainty"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model",
+      "model": "qwen3-8b",
+      "system": "all",
+      "n": 20,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 4,
+          "partially_grounded": 16,
+          "unsupported": 0
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 19,
+          "unsupported": 0
+        }
+      },
+      "agreement_count": 17,
+      "any_nonfull_count": 19,
+      "both_nonfull_count": 16,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 0.85,
+        "cohen_kappa": 0.34782608695652184,
+        "quadratic_weighted_kappa": 0.34782608695652184,
+        "share_any_nonfull": 0.95,
+        "share_both_nonfull": 0.8
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4931,
+          "undefined_replicates": 69
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4931,
+          "undefined_replicates": 69
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.85,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.6,
+            0.95
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            16,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 69/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 69/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=20); descriptive only, bootstrap CIs are unstable and may understate uncertainty"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "system",
+      "model": "all",
+      "system": "M1",
+      "n": 30,
+      "small_n": false,
+      "counts": {
+        "A": {
+          "fully_grounded": 3,
+          "partially_grounded": 22,
+          "unsupported": 5
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 24,
+          "unsupported": 5
+        }
+      },
+      "agreement_count": 28,
+      "any_nonfull_count": 29,
+      "both_nonfull_count": 27,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 0.9333333333333333,
+        "cohen_kappa": 0.8255813953488372,
+        "quadratic_weighted_kappa": 0.8514851485148515,
+        "share_any_nonfull": 0.9666666666666667,
+        "share_both_nonfull": 0.9
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.8333333333333334,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.5408163265306123,
+            1.0
+          ],
+          "valid_replicates": 4999,
+          "undefined_replicates": 1
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.5861783196799389,
+            1.0
+          ],
+          "valid_replicates": 4999,
+          "undefined_replicates": 1
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.9,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.8,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 1/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 1/5000 bootstrap replicates undefined and excluded"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "system",
+      "model": "all",
+      "system": "M2",
+      "n": 30,
+      "small_n": false,
+      "counts": {
+        "A": {
+          "fully_grounded": 6,
+          "partially_grounded": 19,
+          "unsupported": 5
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 22,
+          "unsupported": 7
+        }
+      },
+      "agreement_count": 23,
+      "any_nonfull_count": 29,
+      "both_nonfull_count": 24,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 0.7666666666666667,
+        "cohen_kappa": 0.5238095238095237,
+        "quadratic_weighted_kappa": 0.6391752577319587,
+        "share_any_nonfull": 0.9666666666666667,
+        "share_both_nonfull": 0.8
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.6,
+            0.9
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.2028985507246377,
+            0.7906976744186046
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.3661971830985915,
+            0.8314606741573034
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.9,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.6333333333333333,
+            0.9333333333333333
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            5,
+            0
+          ],
+          [
+            0,
+            17,
+            2
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "notes": []
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "granite-3.3-8b",
+      "system": "M1",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 1,
+          "partially_grounded": 8,
+          "unsupported": 1
+        },
+        "B": {
+          "fully_grounded": 0,
+          "partially_grounded": 9,
+          "unsupported": 1
+        }
+      },
+      "agreement_count": 9,
+      "any_nonfull_count": 10,
+      "both_nonfull_count": 9,
+      "both_fully_grounded_count": 0,
+      "estimates": {
+        "raw_agreement": 0.9,
+        "cohen_kappa": 0.6296296296296297,
+        "quadratic_weighted_kappa": 0.6666666666666667,
+        "share_any_nonfull": 1.0,
+        "share_both_nonfull": 0.9
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4437,
+          "undefined_replicates": 563
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4437,
+          "undefined_replicates": 563
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 563/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 563/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "share_any_nonfull is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "granite-3.3-8b",
+      "system": "M2",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 3,
+          "partially_grounded": 6,
+          "unsupported": 1
+        },
+        "B": {
+          "fully_grounded": 0,
+          "partially_grounded": 8,
+          "unsupported": 2
+        }
+      },
+      "agreement_count": 6,
+      "any_nonfull_count": 10,
+      "both_nonfull_count": 7,
+      "both_fully_grounded_count": 0,
+      "estimates": {
+        "raw_agreement": 0.6,
+        "cohen_kappa": 0.19999999999999996,
+        "quadratic_weighted_kappa": 0.4117647058823528,
+        "share_any_nonfull": 1.0,
+        "share_both_nonfull": 0.7
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.3,
+            0.9
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            -0.15384615384615374,
+            0.6428571428571428
+          ],
+          "valid_replicates": 4996,
+          "undefined_replicates": 4
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            0.7297297297297297
+          ],
+          "valid_replicates": 4996,
+          "undefined_replicates": 4
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 4/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 4/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "share_any_nonfull is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "phi-4-mini",
+      "system": "M1",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 1,
+          "partially_grounded": 5,
+          "unsupported": 4
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 5,
+          "unsupported": 4
+        }
+      },
+      "agreement_count": 10,
+      "any_nonfull_count": 9,
+      "both_nonfull_count": 9,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 1.0,
+        "cohen_kappa": 1.0,
+        "quadratic_weighted_kappa": 1.0,
+        "share_any_nonfull": 0.9,
+        "share_both_nonfull": 0.9
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 4994,
+          "undefined_replicates": 6
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 4994,
+          "undefined_replicates": 6
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 6/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 6/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "raw_agreement is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "phi-4-mini",
+      "system": "M2",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 0,
+          "partially_grounded": 6,
+          "unsupported": 4
+        },
+        "B": {
+          "fully_grounded": 0,
+          "partially_grounded": 5,
+          "unsupported": 5
+        }
+      },
+      "agreement_count": 9,
+      "any_nonfull_count": 10,
+      "both_nonfull_count": 10,
+      "both_fully_grounded_count": 0,
+      "estimates": {
+        "raw_agreement": 0.9,
+        "cohen_kappa": 0.8,
+        "quadratic_weighted_kappa": 0.8,
+        "share_any_nonfull": 1.0,
+        "share_both_nonfull": 1.0
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.2857142857142857,
+            1.0
+          ],
+          "valid_replicates": 4994,
+          "undefined_replicates": 6
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.2857142857142857,
+            1.0
+          ],
+          "valid_replicates": 4994,
+          "undefined_replicates": 6
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 6/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 6/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "share_any_nonfull is at a boundary; its percentile bootstrap CI may be degenerate",
+        "share_both_nonfull is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "qwen3-8b",
+      "system": "M1",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 1,
+          "partially_grounded": 9,
+          "unsupported": 0
+        },
+        "B": {
+          "fully_grounded": 0,
+          "partially_grounded": 10,
+          "unsupported": 0
+        }
+      },
+      "agreement_count": 9,
+      "any_nonfull_count": 10,
+      "both_nonfull_count": 9,
+      "both_fully_grounded_count": 0,
+      "estimates": {
+        "raw_agreement": 0.9,
+        "cohen_kappa": 0.0,
+        "quadratic_weighted_kappa": 0.0,
+        "share_any_nonfull": 1.0,
+        "share_both_nonfull": 0.9
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 3241,
+          "undefined_replicates": 1759
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_replicates": 3241,
+          "undefined_replicates": 1759
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 1759/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 1759/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty",
+        "share_any_nonfull is at a boundary; its percentile bootstrap CI may be degenerate"
+      ]
+    },
+    {
+      "round": "round2",
+      "role": "primary",
+      "group_type": "model_system",
+      "model": "qwen3-8b",
+      "system": "M2",
+      "n": 10,
+      "small_n": true,
+      "counts": {
+        "A": {
+          "fully_grounded": 3,
+          "partially_grounded": 7,
+          "unsupported": 0
+        },
+        "B": {
+          "fully_grounded": 1,
+          "partially_grounded": 9,
+          "unsupported": 0
+        }
+      },
+      "agreement_count": 8,
+      "any_nonfull_count": 9,
+      "both_nonfull_count": 7,
+      "both_fully_grounded_count": 1,
+      "estimates": {
+        "raw_agreement": 0.8,
+        "cohen_kappa": 0.4117647058823529,
+        "quadratic_weighted_kappa": 0.4117647058823529,
+        "share_any_nonfull": 0.9,
+        "share_both_nonfull": 0.7
+      },
+      "bootstrap": {
+        "raw_agreement": {
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "cohen_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4862,
+          "undefined_replicates": 138
+        },
+        "quadratic_weighted_kappa": {
+          "ci95": [
+            0.0,
+            1.0
+          ],
+          "valid_replicates": 4862,
+          "undefined_replicates": 138
+        },
+        "share_any_nonfull": {
+          "ci95": [
+            0.7,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        },
+        "share_both_nonfull": {
+          "ci95": [
+            0.4,
+            1.0
+          ],
+          "valid_replicates": 5000,
+          "undefined_replicates": 0
+        }
+      },
+      "confusion_matrix": {
+        "rows": "rater_A",
+        "columns": "rater_B",
+        "labels": [
+          "fully_grounded",
+          "partially_grounded",
+          "unsupported"
+        ],
+        "counts": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "notes": [
+        "cohen_kappa: 138/5000 bootstrap replicates undefined and excluded",
+        "quadratic_weighted_kappa: 138/5000 bootstrap replicates undefined and excluded",
+        "Small sample (n=10); descriptive only, bootstrap CIs are unstable and may understate uncertainty"
+      ]
+    }
+  ],
+  "round1_pilot": {
+    "round": "round1",
+    "role": "pilot",
+    "group_type": "overall",
+    "model": "all",
+    "system": "all",
+    "n": 60,
+    "counts": {
+      "A": {
+        "fully_grounded": 22,
+        "partially_grounded": 31,
+        "unsupported": 7
+      },
+      "B": {
+        "fully_grounded": 3,
+        "partially_grounded": 29,
+        "unsupported": 28
+      }
+    },
+    "agreement_count": 29,
+    "estimates": {
+      "raw_agreement": 0.48333333333333334,
+      "cohen_kappa": 0.23739237392373916
+    },
+    "confusion_matrix": {
+      "rows": "rater_A",
+      "columns": "rater_B",
+      "labels": [
+        "fully_grounded",
+        "partially_grounded",
+        "unsupported"
+      ],
+      "counts": [
+        [
+          3,
+          10,
+          9
+        ],
+        [
+          0,
+          19,
+          12
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ]
+    },
+    "reason_superseded": "Pilot contexts did not show weights. Round 2 added weights and is the primary audit; pilot results are retained only for disclosure.",
+    "adjudication": {
+      "rule": "audit/rater_instructions.md: identical labels are final; a third rater adjudicates disagreements; without a third rater disagreements remain unresolved",
+      "third_rater": null,
+      "n_agreed": 29,
+      "n_disagreements": 31,
+      "n_unresolved": 31,
+      "resolved_label_counts": {
+        "fully_grounded": 3,
+        "partially_grounded": 19,
+        "unsupported": 7
+      },
+      "disagreements": [
+        {
+          "item_id": "E3-27bd7b00f7",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-3893542ad1",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-3944e4debb",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-3fa53f9163",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-46eb747bd3",
+          "model_key": "qwen3-8b",
+          "system": "M1",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-47a1f2c3b2",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-4b89447168",
+          "model_key": "granite-3.3-8b",
+          "system": "M1",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-532798678f",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-53eb244014",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-69afa0241c",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-6d2910e7c5",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-780843c1b9",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-7da36cb1d9",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-7e79d94112",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-80ef7c3d1a",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-8c05cb20a0",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-9fed7fceeb",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-a140308b10",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-a52230dc8c",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-a875fe3c0a",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-ada7a3d698",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-aea32466b5",
+          "model_key": "phi-4-mini",
+          "system": "M1",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-b0f0a2bcd4",
+          "model_key": "qwen3-8b",
+          "system": "M1",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-b468a08996",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-c5ccf95ef0",
+          "model_key": "phi-4-mini",
+          "system": "M1",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-d1721c497f",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-d8d4fae914",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "partially_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-da1e2236d9",
+          "model_key": "qwen3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-f872ee2918",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-f8dfdbcdde",
+          "model_key": "granite-3.3-8b",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "partially_grounded",
+          "status": "unresolved",
+          "final_label": null
+        },
+        {
+          "item_id": "E3-fac6d8ac37",
+          "model_key": "phi-4-mini",
+          "system": "M2",
+          "rater_A": "fully_grounded",
+          "rater_B": "unsupported",
+          "status": "unresolved",
+          "final_label": null
+        }
+      ]
+    }
+  },
+  "adjudication": {
+    "rule": "audit/rater_instructions.md: identical labels are final; a third rater adjudicates disagreements; without a third rater disagreements remain unresolved",
+    "third_rater": null,
+    "n_agreed": 51,
+    "n_disagreements": 9,
+    "n_unresolved": 9,
+    "resolved_label_counts": {
+      "fully_grounded": 2,
+      "partially_grounded": 39,
+      "unsupported": 10
+    },
+    "disagreements": [
+      {
+        "item_id": "E3-27bd7b00f7",
+        "model_key": "phi-4-mini",
+        "system": "M2",
+        "rater_A": "partially_grounded",
+        "rater_B": "unsupported",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-69afa0241c",
+        "model_key": "qwen3-8b",
+        "system": "M2",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-6d2910e7c5",
+        "model_key": "granite-3.3-8b",
+        "system": "M2",
+        "rater_A": "partially_grounded",
+        "rater_B": "unsupported",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-763e99d4d9",
+        "model_key": "granite-3.3-8b",
+        "system": "M1",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-9fed7fceeb",
+        "model_key": "granite-3.3-8b",
+        "system": "M2",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-a875fe3c0a",
+        "model_key": "qwen3-8b",
+        "system": "M2",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-b0f0a2bcd4",
+        "model_key": "qwen3-8b",
+        "system": "M1",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-f872ee2918",
+        "model_key": "granite-3.3-8b",
+        "system": "M2",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      },
+      {
+        "item_id": "E3-f8dfdbcdde",
+        "model_key": "granite-3.3-8b",
+        "system": "M2",
+        "rater_A": "fully_grounded",
+        "rater_B": "partially_grounded",
+        "status": "unresolved",
+        "final_label": null
+      }
+    ]
+  }
+}

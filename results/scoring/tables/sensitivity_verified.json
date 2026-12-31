@@ -1,0 +1,25 @@
+{
+  "F1_M1": {
+    "primary_verdict": "equivalent_within_5pct",
+    "sensitivity_verdict": "equivalent_within_5pct",
+    "primary_pct_diff_vs_b6": -0.162,
+    "sensitivity_pct_diff_vs_b6": -0.098,
+    "abs_shift_pp": 0.064,
+    "verified": true
+  },
+  "F1_M2": {
+    "primary_verdict": "equivalent_within_5pct",
+    "sensitivity_verdict": "equivalent_within_5pct",
+    "primary_pct_diff_vs_b6": -0.2287,
+    "sensitivity_pct_diff_vs_b6": -0.1738,
+    "abs_shift_pp": 0.0549,
+    "verified": true
+  },
+  "F2": {
+    "primary_reject": false,
+    "sensitivity_reject": false,
+    "abs_shift_M1_pp": 0.064,
+    "abs_shift_M2_pp": 0.0549,
+    "verified": true
+  }
+}

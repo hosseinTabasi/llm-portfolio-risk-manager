@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+.env
+.env*
+kaggle.json
+access_token
+*.env
+
+# Yahoo Finance prices are not redistributed (see DATA_LICENSE.md)
+data/raw/yahoo/
+data/processed/prices_full.parquet
+data/processed/dev_prices_2017_2022.parquet
+data/processed/dev_prices_noncrypto_2013_2022.parquet
+
+# Generated locally
+paper/build/
+paper/generated/
+runners/kaggle/bundle/
+runners/kaggle/runs/
+runners/kaggle/validation/input_project/
+runners/colab/logs/
+scoring_outputs/

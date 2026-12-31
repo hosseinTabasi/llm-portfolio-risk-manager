@@ -1,0 +1,28 @@
+{
+  "rows": 136440,
+  "first_date": "2019-06-03",
+  "last_date": "2026-12-14",
+  "n_unique_dates": 1895,
+  "methods": [
+    "B1",
+    "B2a",
+    "B2b",
+    "B3",
+    "B4a",
+    "B4b",
+    "B5",
+    "B6",
+    "B_HAR"
+  ],
+  "windows": {
+    "continuous_history": 45504,
+    "dev": 43776,
+    "post": 29088,
+    "pre": 18072
+  },
+  "missing_numeric": 0,
+  "es_lt_var_violations": 0,
+  "var99_lt_var95_violations": 0,
+  "fallbacks": {},
+  "elapsed_s": 220.36
+}

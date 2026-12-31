@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{\ifPaperMock\textbf{[MOCK]} \fi{}Temperature-0 reordered noise-floor diagnostic.}
+\label{tab:noise}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textbf{Model} & \textbf{System} & \textbf{$n$} & \textbf{Median L1} & \textbf{Mean L1} \\
+\midrule
+Qwen3-8B & M1+M2 & \Res{NF|qwen3-8b/M1+M2|n} & \Res{NF|qwen3-8b/M1+M2|median_l1} & \Res{NF|qwen3-8b/M1+M2|mean_l1} \\
+Granite-8B & M1+M2 & \Res{NF|granite-3.3-8b/M1+M2|n} & \Res{NF|granite-3.3-8b/M1+M2|median_l1} & \Res{NF|granite-3.3-8b/M1+M2|mean_l1} \\
+Phi-4-mini & M1+M2 & \Res{NF|phi-4-mini/M1+M2|n} & \Res{NF|phi-4-mini/M1+M2|median_l1} & \Res{NF|phi-4-mini/M1+M2|mean_l1} \\
+Qwen3-8B & M1 & \Res{NF|qwen3-8b/M1|n} & \Res{NF|qwen3-8b/M1|median_l1} & \Res{NF|qwen3-8b/M1|mean_l1} \\
+Qwen3-8B & M2 & \Res{NF|qwen3-8b/M2|n} & \Res{NF|qwen3-8b/M2|median_l1} & \Res{NF|qwen3-8b/M2|mean_l1} \\
+Granite-8B & M1 & \Res{NF|granite-3.3-8b/M1|n} & \Res{NF|granite-3.3-8b/M1|median_l1} & \Res{NF|granite-3.3-8b/M1|mean_l1} \\
+Granite-8B & M2 & \Res{NF|granite-3.3-8b/M2|n} & \Res{NF|granite-3.3-8b/M2|median_l1} & \Res{NF|granite-3.3-8b/M2|mean_l1} \\
+Phi-4-mini & M1 & \Res{NF|phi-4-mini/M1|n} & \Res{NF|phi-4-mini/M1|median_l1} & \Res{NF|phi-4-mini/M1|mean_l1} \\
+Phi-4-mini & M2 & \Res{NF|phi-4-mini/M2|n} & \Res{NF|phi-4-mini/M2|median_l1} & \Res{NF|phi-4-mini/M2|mean_l1} \\
+Overall & M1+M2 & \Res{NF|Overall/M1+M2|n} & \Res{NF|Overall/M1+M2|median_l1} & \Res{NF|Overall/M1+M2|mean_l1} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

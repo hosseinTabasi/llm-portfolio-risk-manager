@@ -1,0 +1,50 @@
+{
+  "corpus_files": 70,
+  "policy_statements_in_corpus": 66,
+  "calendar_2025_2026_statement_links": [
+    "20250129",
+    "20250319",
+    "20250507",
+    "20250618",
+    "20250730",
+    "20250822",
+    "20250917",
+    "20251029",
+    "20251210",
+    "20260128",
+    "20260318",
+    "20260429",
+    "20260617",
+    "20260729",
+    "20260916",
+    "20261028",
+    "20261209"
+  ],
+  "corpus_2025_2026_policy_dates": [
+    "20250129",
+    "20250319",
+    "20250507",
+    "20250618",
+    "20250730",
+    "20250917",
+    "20251029",
+    "20251210",
+    "20260128",
+    "20260318",
+    "20260429",
+    "20260617",
+    "20260729",
+    "20260916",
+    "20261028",
+    "20261209"
+  ],
+  "missing_policy_statements": [],
+  "excluded_non_policy": [
+    {
+      "file": "monetary20250822a.htm",
+      "title": "Federal Reserve Board - Federal Open Market Committee announces approval of updates to its Statement on Longer-Run Goals and Monetary Policy Strategy"
+    }
+  ],
+  "fetched_gaps": [],
+  "complete": true
+}

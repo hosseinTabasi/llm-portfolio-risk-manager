@@ -1,0 +1,53 @@
+{
+  "kind": "agentic-risk-bundle",
+  "format": 1,
+  "files": {
+    "data/processed/briefings_e1.jsonl": "8b71da8a821db3366b9912d40dd1de8ebf7de221cf56c2edc5a6169ab6f61924",
+    "data/processed/briefings_e2.jsonl": "48a4391a8c662b621cbe95ac44adfb55deff786d4d66e3e0c875906e65f955c8",
+    "data/processed/briefings_e4.jsonl": "1097e1b1c8a12dc75f0aa94d40c1bdc6e17ee6acbac8f9a8370ded6b8ab41098",
+    "data/processed/briefings_e6.jsonl": "a832718918dc28caf5d279933bd39531e60c050027ffe985436228668ce4956f",
+    "data/processed/briefings_pilot.jsonl": "67947add706eec16a428a4d0da5aaff209b9683b24684fa3fdf2d0398c2d7516",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/llm/briefings_v2.py": "849324d8d2dc7905d56f184f20846090d5e0192f4d9f88aea0c618ac1e15133d",
+    "src/llm/prompts_v2.py": "57eb4dedc9687bb6b2d38aa639d56b776548b0fe5d1b3aa4dfe75ff739ad518d",
+    "src/llm/runner_v2.py": "ceb6370a860915c9a0b943ed275cf053659ab8d792d3a7f4b8861d74abc1343b",
+    "src/llm/schemas.py": "63323b2cb551dae1093ec5f45dc691e02b90d7423c03ec1eda22c5003ff4f5fd",
+    "src/llm/validator.py": "4a63c2a05d80034b7563799e3bd2d2df376b139c8a4d07ae20b6179cef4beb67",
+    "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/models/baselines.py": "b33d6c07a49f94f0ea13b4a582aaa9ec3298eb843b37070caa727974117d20e8",
+    "src/models/combiners_b8_b9.py": "9c30ec5fb7462940e04c21fdaae917e791088e5451104dff4bed273ce8a3b7b5",
+    "src/scoring/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/scoring/metrics.py": "505c5b2a8c06077b1cbde451cc7692c1b3a206ddf68c7ff3fafd3a92c4263e61"
+  },
+  "briefings": {
+    "e1": "data/processed/briefings_e1.jsonl",
+    "e2": "data/processed/briefings_e2.jsonl",
+    "e4": "data/processed/briefings_e4.jsonl",
+    "e6": "data/processed/briefings_e6.jsonl",
+    "pilot": "data/processed/briefings_pilot.jsonl"
+  },
+  "counts": {
+    "e1": {
+      "briefings": 680,
+      "calls_per_unfiltered_model": 1360
+    },
+    "e2": {
+      "briefings": 390,
+      "calls_per_unfiltered_model": 702
+    },
+    "e4": {
+      "briefings": 216,
+      "calls_per_unfiltered_model": 432
+    },
+    "e6": {
+      "briefings": 264,
+      "calls_per_unfiltered_model": 432
+    },
+    "pilot": {
+      "briefings": 40,
+      "calls_per_unfiltered_model": 80
+    }
+  },
+  "bundle_id": "b5ed0b578fb230ad9d500e557d4691716df91a19c5d3b5bf126e6e841e0661c6"
+}

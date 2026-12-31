@@ -1,0 +1,22 @@
+{
+  "download_utc": "2026-12-30T18:02:32Z",
+  "price_first_date": "2017-11-10",
+  "price_last_date": "2026-12-29",
+  "n_price_days": 2294,
+  "dev_window": [
+    "2020-01-02",
+    "2022-05-31"
+  ],
+  "n_dev_dates": 608,
+  "pre_window": [
+    "2022-07-01",
+    "2023-06-30"
+  ],
+  "n_pre_dates": 251,
+  "post_window": [
+    "2025-05-07",
+    "2026-12-14"
+  ],
+  "n_post_dates": 404,
+  "dev_median_vol20": 0.009974
+}
